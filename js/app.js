@@ -141,22 +141,22 @@
       renderAeroData('stream');
 
       const stepsInfo = [
-        { title: '1. Data Augmentation', col: '#1d4ed8', desc: 'Conectores CDC/fuentes ingieren datos en Kafka; Flink limpia, une streams y genera embeddings con ML_PREDICT hacia el Vector Store.', metrics: 'Lag de indexación · Throughput · Tasa DLQ' },
-        { title: '2. Inference', col: '#0891b2', desc: 'Al llegar un prompt, Flink enriquece la consulta en vuelo con contexto del usuario + búsqueda vectorial antes de llamar al LLM.', metrics: 'Latencia P95 · Recall@K · Tokens/query' },
+        { title: '1. Data Augmentation', col: '#F25C1F', desc: 'Conectores CDC/fuentes ingieren datos en Kafka; Flink limpia, une streams y genera embeddings con ML_PREDICT hacia el Vector Store.', metrics: 'Lag de indexación · Throughput · Tasa DLQ' },
+        { title: '2. Inference', col: '#F2F2F0', desc: 'Al llegar un prompt, Flink enriquece la consulta en vuelo con contexto del usuario + búsqueda vectorial antes de llamar al LLM.', metrics: 'Latencia P95 · Recall@K · Tokens/query' },
         { title: '3. Workflows', col: '#F25C1F', desc: 'Un agente de razonamiento (CoT/ToT, LangGraph, Flink Table API) descompone consultas compuestas y consulta caché o APIs.', metrics: 'Cache hit % · Pasos/agente · Coste por flujo' },
-        { title: '4. Post-Processing', col: '#d97706', desc: 'Un grupo consumidor o job Flink SQL independiente con Morphir valida políticas, IDs y cumplimiento para frenar alucinaciones.', metrics: 'Tasa de bloqueo · Faithfulness · Falsos positivos' }
+        { title: '4. Post-Processing', col: '#F2F2F0', desc: 'Un grupo consumidor o job Flink SQL independiente con Morphir valida políticas, IDs y cumplimiento para frenar alucinaciones.', metrics: 'Tasa de bloqueo · Faithfulness · Falsos positivos' }
       ];
       document.getElementById('svg-rag-4steps').innerHTML = `
         <svg viewBox="0 0 820 110" width="820" height="110">
           ${stepsInfo.map((s, i) => `
             <g class="rag-step-node" data-idx="${i}" style="cursor:pointer" data-tip="Clic para ver ${s.title}">
-              <rect x="${12 + i * 202}" y="16" width="184" height="76" rx="12" fill="#ffffff" stroke="${s.col}" stroke-width="2"/>
+              <rect x="${12 + i * 202}" y="16" width="184" height="76" rx="12" fill="#141418" stroke="${s.col === '#F25C1F' ? '#F25C1F' : 'rgba(242,242,240,0.32)'}" stroke-width="1.8"/>
               <text x="${104 + i * 202}" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="${s.col}">${s.title}</text>
               <text x="${104 + i * 202}" y="68" text-anchor="middle" font-size="10.5" fill="rgba(242,242,240,0.68)">${s.metrics.split(' · ')[0]}</text>
             </g>
-            ${i < 3 ? `<path d="M ${196 + i * 202} 54 L ${212 + i * 202} 54" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>` : ''}
+            ${i < 3 ? `<path d="M ${196 + i * 202} 54 L ${212 + i * 202} 54" stroke="#F25C1F" stroke-width="2" marker-end="url(#arr)"/>` : ''}
           `).join('')}
-          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#94a3b8"/></marker></defs>
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#F25C1F"/></marker></defs>
         </svg>`;
       bindTip(document.getElementById('svg-rag-4steps'));
       const showStep = (i) => {
@@ -197,44 +197,37 @@
       document.getElementById('svg-cdc-flow').innerHTML = `
         <svg viewBox="0 0 860 115" width="860" height="115">
           ${[
-            ['CDC / Outbox', 'Debezium / Conectores', '#0f172a'],
-            ['Kafka Topics', 'Schema Registry + Git', '#1d4ed8'],
-            ['Apache Flink', 'SQL / ML_PREDICT / UDF', '#0891b2'],
-            ['Embedding GW', 'Chunking + Vectorización', '#F25C1F'],
-            ['Vector Store', 'Atlas / Pinecone / Qdrant', '#d97706']
+            ['CDC / Outbox', 'Debezium / Conectores', false],
+            ['Kafka Topics', 'Schema Registry + Git', true],
+            ['Apache Flink', 'SQL / ML_PREDICT / UDF', false],
+            ['Embedding GW', 'Chunking + Vectorización', true],
+            ['Vector Store', 'Atlas / Pinecone / Qdrant', false]
           ].map((n, i) => `
             <g data-tip="<strong>${n[0]}</strong>: ${n[1]}" style="cursor:pointer">
-              <rect x="${8 + i * 171}" y="18" width="154" height="76" rx="11" fill="#fff" stroke="${n[2]}" stroke-width="2"/>
-              <text x="${85 + i * 171}" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="${n[2]}">${n[0]}</text>
+              <rect x="${8 + i * 171}" y="18" width="154" height="76" rx="11" fill="#141418" stroke="${n[2] ? '#F25C1F' : 'rgba(242,242,240,0.32)'}" stroke-width="1.8"/>
+              <text x="${85 + i * 171}" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="${n[2] ? '#F25C1F' : '#F2F2F0'}">${n[0]}</text>
               <text x="${85 + i * 171}" y="70" text-anchor="middle" font-size="10.2" fill="rgba(242,242,240,0.68)">${n[1]}</text>
             </g>
-            ${i < 4 ? `<path d="M ${162 + i * 171} 56 L ${177 + i * 171} 56" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2)"/>` : ''}
+            ${i < 4 ? `<path d="M ${162 + i * 171} 56 L ${177 + i * 171} 56" stroke="#F25C1F" stroke-width="2" marker-end="url(#arr2)"/>` : ''}
           `).join('')}
-          <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#94a3b8"/></marker></defs>
+          <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#F25C1F"/></marker></defs>
         </svg>`;
       bindTip(document.getElementById('svg-cdc-flow'));
 
       const codeSnippets = {
-        cli: `confluent flink connection create openai-vector-connection \\
-  --cloud aws \\
-  --region us-west-2 \\
-  --environment my-env-id \\
-  --type openai \\
-  --endpoint 'https://api.openai.com/v1/embeddings' \\
-  --api-key 'secret_key'
-
-CREATE MODEL \`openai_embeddings\`
+        cli: `-- Conexión abierta de embeddings en Flink SQL Gateway (Kafka / Redpanda)
+CREATE MODEL \`embeddings_model\`
 INPUT (input STRING)
 OUTPUT (vector ARRAY<FLOAT>)
 WITH (
   'TASK' = 'embedding',
-  'PROVIDER' = 'OPENAI',
-  'OPENAI.CONNECTION' = 'openai-vector-connection'
+  'ENDPOINT' = 'https://llm-gateway.internal/v1/embeddings',
+  'AUTH.SECRET' = 'env:EMBEDDING_API_KEY'
 );
 
 INSERT INTO customer_service_logs_embeddings
 SELECT * FROM customer_service_logs
-LATERAL TABLE (ML_PREDICT(openai_embeddings, input));`,
+LATERAL TABLE (ML_PREDICT(embeddings_model, input));`,
         actions: `-- Flink Actions + UDF de enmascarado + Schema Registry (SSN = 9 dígitos)
 -- 1) Action en 1 clic: Deduplicación sobre tópico baggage_claims -> baggage_claims_unique
 -- 2) Regla de calidad en Schema Registry (CEL):
@@ -313,7 +306,7 @@ FROM baggage_claims_unique;`
         document.getElementById('svg-chunks').innerHTML = `<svg viewBox="0 0 560 54" width="560" height="54">${
           Array.from({length: showN}, (_, i) => {
             const x = 6 + i * (bw - gap + 6);
-            return `<rect x="${x}" y="${i % 2 === 0 ? 8 : 18}" width="${bw}" height="24" rx="5" fill="${i % 2 === 0 ? '#1d4ed8' : '#0891b2'}" opacity="0.82" data-tip="Chunk #${i+1} (~${size} tok)" style="cursor:pointer"/><text x="${x + bw/2}" y="${i % 2 === 0 ? 24 : 34}" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">C${i+1}</text>`;
+            return `<rect x="${x}" y="${i % 2 === 0 ? 8 : 18}" width="${bw}" height="24" rx="5" fill="${i % 2 === 0 ? '#F25C1F' : 'rgba(242,242,240,0.22)'}" stroke="${i % 2 === 0 ? '#F25C1F' : 'rgba(242,242,240,0.5)'}" opacity="0.92" data-tip="Chunk #${i+1} (~${size} tok)" style="cursor:pointer"/><text x="${x + bw/2}" y="${i % 2 === 0 ? 24 : 34}" text-anchor="middle" font-size="9.5" fill="${i % 2 === 0 ? '#0F0F0F' : '#F2F2F0'}" font-weight="700">C${i+1}</text>`;
           }).join('')
         }</svg>`;
         bindTip(document.getElementById('svg-chunks'));
@@ -366,9 +359,9 @@ FROM baggage_claims_unique;`
           scored.map((s, i) => {
             const w = Math.max(20, (s.rrf / maxR) * 370);
             return `<g data-tip="Rank Denso: #${s.rd} · Rank BM25: #${s.rb} · RRF: ${s.rrf.toFixed(4)}" style="cursor:pointer">
-              <text x="8" y="${26 + i * 31}" font-size="11.5" font-weight="600" fill="#0f172a">${i + 1}. ${s.name}</text>
-              <rect x="330" y="${12 + i * 31}" width="${w}" height="18" rx="5" fill="${i === 0 ? '#F25C1F' : '#1d4ed8'}"/>
-              <text x="${338 + w}" y="${25 + i * 31}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.68)">${s.rrf.toFixed(4)}</text>
+              <text x="8" y="${26 + i * 31}" font-size="11.5" font-weight="600" fill="#F2F2F0">${i + 1}. ${s.name}</text>
+              <rect x="330" y="${12 + i * 31}" width="${w}" height="18" rx="5" fill="${i === 0 ? '#F25C1F' : 'rgba(242,242,240,0.28)'}"/>
+              <text x="${338 + w}" y="${25 + i * 31}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.72)">${s.rrf.toFixed(4)}</text>
             </g>`;
           }).join('')
         }</svg>`;
@@ -383,12 +376,12 @@ FROM baggage_claims_unique;`
         const hit = Math.round(Math.max(5, Math.min(72, (1 - th) * 280)));
         const falseHit = Math.round(Math.max(0, Math.min(45, (0.94 - th) * 220)));
         document.getElementById('svg-cache').innerHTML = `<svg viewBox="0 0 380 76" width="380" height="76">
-          <text x="0" y="20" font-size="11.5" fill="#0f172a">Ahorro estimado llamadas LLM</text>
-          <rect x="195" y="8" width="${hit * 2.2}" height="16" rx="4" fill="#F25C1F"/>
-          <text x="${202 + hit * 2.2}" y="20" font-size="11" font-weight="700" fill="#F25C1F">${hit}%</text>
-          <text x="0" y="54" font-size="11.5" fill="#0f172a">Riesgo false cache hit</text>
-          <rect x="195" y="42" width="${Math.max(4, falseHit * 2.2)}" height="16" rx="4" fill="${falseHit > 10 ? '#e11d48' : '#d97706'}"/>
-          <text x="${202 + Math.max(4, falseHit * 2.2)}" y="54" font-size="11" font-weight="700" fill="${falseHit > 10 ? '#e11d48' : '#d97706'}">${falseHit}%</text>
+          <text x="0" y="20" font-size="11.5" fill="#F2F2F0">Ahorro estimado llamadas LLM</text>
+          <rect x="195" y="8" width="${hit * 2.1}" height="16" rx="4" fill="#F25C1F"/>
+          <text x="${202 + hit * 2.1}" y="20" font-size="11" font-weight="700" fill="#F25C1F">${hit}%</text>
+          <text x="0" y="54" font-size="11.5" fill="#F2F2F0">Riesgo false cache hit</text>
+          <rect x="195" y="42" width="${Math.max(4, falseHit * 2.1)}" height="16" rx="4" fill="${falseHit > 10 ? '#F25C1F' : 'rgba(242,242,240,0.45)'}"/>
+          <text x="${202 + Math.max(4, falseHit * 2.1)}" y="54" font-size="11" font-weight="700" fill="${falseHit > 10 ? '#F25C1F' : '#F2F2F0'}">${falseHit}%</text>
         </svg>`;
         document.getElementById('cache-note').innerHTML = th < 0.87 ? '⚠ Umbral bajo: alto riesgo de devolver la política de otro cliente por error.' : '✓ Rango equilibrado. Combina siempre la clave de caché con el <span class="mono">tenant_id</span> / rol del usuario.';
       };
@@ -397,22 +390,22 @@ FROM baggage_claims_unique;`
 
       const refArch = {
         retail: {
-          nodes: ['D-ID WebRTC + Tienda/POS', 'Plataforma de Streaming (Kafka / Redpanda / Event Hubs) (Data Gen)', 'MongoDB Atlas Vector Search', 'Express.js + Q&A + OpenAI'],
+          nodes: ['WebRTC + Tienda / POS', 'Kafka / Redpanda (Events)', 'MongoDB Atlas Vector', 'API Q&A + LLM Gateway'],
           note: 'Recomendaciones personalizadas combinando inventario, devoluciones, reseñas y perfil de fidelización en vivo.'
         },
         stocks: {
-          nodes: ['NYSE / NSE / LSE + Scraper', 'context-raw → context-embedding', 'prompt-context-join + enriched', 'prompt-answer-topic'],
+          nodes: ['NYSE / NSE / LSE + Feeds', 'context-raw → embedding', 'prompt-context-join', 'prompt-answer-topic'],
           note: '<strong>Nota de modernización:</strong> en lugar del heredado <span class="mono">GPT-3.5 Turbo</span> citado en el diseño de 2025, utiliza routing hacia modelos actuales (ej. económicos/equilibrados con soporte estructurado).'
         },
         jobs: {
-          nodes: ['Jobseeker Topic (Landing)', 'Agente LangChain + Perfil', 'Jobseeker Enriched Topic', 'MongoDB Atlas Sink'],
-          note: '<strong>Nota de cumplimiento legal:</strong> el scraping automatizado de LinkedIn está sujeto a sus Términos de Servicio y al RGPD. Prefiere APIs oficiales o carga explícita de CV con consentimiento del candidato.'
+          nodes: ['Jobseeker Topic', 'Agente + Perfil', 'Jobseeker Enriched', 'Vector Store Sink'],
+          note: '<strong>Nota de cumplimiento legal:</strong> el scraping automatizado de plataformas externas está sujeto a sus Términos de Servicio y al RGPD. Prefiere APIs oficiales o carga explícita de CV con consentimiento del candidato.'
         }
       };
       const renderRef = (k) => {
         const d = refArch[k];
         document.getElementById('svg-ref-arch').innerHTML = `<svg viewBox="0 0 820 84" width="820" height="84">${
-          d.nodes.map((n, i) => `<rect x="${10 + i * 204}" y="14" width="186" height="54" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/><text x="${103 + i * 204}" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">${n}</text>${i < 3 ? `<path d="M ${196 + i * 204} 41 L ${212 + i * 204} 41" stroke="#94a3b8" stroke-width="2"/>` : ''}`).join('')
+          d.nodes.map((n, i) => `<rect x="${10 + i * 204}" y="14" width="186" height="54" rx="10" fill="#141418" stroke="${i % 2 === 1 ? '#F25C1F' : 'rgba(242,242,240,0.32)'}" stroke-width="1.8"/><text x="${103 + i * 204}" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="${i % 2 === 1 ? '#F25C1F' : '#F2F2F0'}">${n}</text>${i < 3 ? `<path d="M ${196 + i * 204} 41 L ${212 + i * 204} 41" stroke="#F25C1F" stroke-width="2"/>` : ''}`).join('')
         }</svg>`;
         document.getElementById('ref-note').innerHTML = d.note;
       };
@@ -444,9 +437,9 @@ FROM baggage_claims_unique;`
       updateMorphir();
 
       const latProfiles = {
-        fast: [['Caché semántica Redis', 120, '#F25C1F'], ['Validación rápida', 180, '#0891b2'], ['Respuesta streaming', 500, '#1d4ed8']],
-        bal: [['Kafka + Flink Enrich', 220, '#0f172a'], ['Embed + Búsqueda Híbrida', 380, '#0891b2'], ['Rerank', 280, '#F25C1F'], ['LLM Generation', 1800, '#1d4ed8'], ['Morphir Post-Process', 240, '#d97706']],
-        vip: [['Kafka + Flink Window', 900, '#0f172a'], ['Híbrido + Multi-hop RAG', 1200, '#0891b2'], ['Cross-Encoder Rerank', 650, '#F25C1F'], ['LLM Razonamiento', 4200, '#1d4ed8'], ['Verificación + Auditoría', 650, '#d97706']]
+        fast: [['Caché semántica Redis', 120, '#F25C1F'], ['Validación rápida', 180, 'rgba(242,242,240,0.52)'], ['Respuesta streaming', 500, 'rgba(242,242,240,0.82)']],
+        bal: [['Kafka + Flink Enrich', 220, 'rgba(242,242,240,0.34)'], ['Embed + Búsqueda Híbrida', 380, 'rgba(242,242,240,0.56)'], ['Rerank', 280, '#F25C1F'], ['LLM Generation', 1800, 'rgba(242,242,240,0.85)'], ['Morphir Post-Process', 240, '#F25C1F']],
+        vip: [['Kafka + Flink Window', 900, 'rgba(242,242,240,0.34)'], ['Híbrido + Multi-hop RAG', 1200, 'rgba(242,242,240,0.56)'], ['Cross-Encoder Rerank', 650, '#F25C1F'], ['LLM Razonamiento', 4200, 'rgba(242,242,240,0.85)'], ['Verificación + Auditoría', 650, '#F25C1F']]
       };
       const renderLat = (k) => {
         const arr = latProfiles[k];
@@ -454,16 +447,16 @@ FROM baggage_claims_unique;`
         let acc = 0;
         document.getElementById('svg-latency').innerHTML = `<svg viewBox="0 0 760 ${32 + arr.length * 32}" width="760" height="${32 + arr.length * 32}">${
           arr.map(([n, ms, c], i) => {
-            const x = 210 + (acc / total) * 480;
-            const w = Math.max(8, (ms / total) * 480);
+            const x = 210 + (acc / total) * 460;
+            const w = Math.max(8, (ms / total) * 460);
             acc += ms;
             return `<g data-tip="<strong>${n}</strong>: ${ms} ms" style="cursor:pointer">
-              <text x="8" y="${26 + i * 32}" font-size="11.5" fill="#0f172a">${n}</text>
+              <text x="8" y="${26 + i * 32}" font-size="11.5" fill="#F2F2F0">${n}</text>
               <rect x="${x}" y="${12 + i * 32}" width="${w}" height="18" rx="4" fill="${c}"/>
-              <text x="${x + w + 6}" y="${25 + i * 32}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.68)">${ms}ms</text>
+              <text x="${x + w + 6}" y="${25 + i * 32}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.72)">${ms}ms</text>
             </g>`;
           }).join('')
-        }<text x="210" y="${22 + arr.length * 32}" font-size="11.5" font-weight="700" fill="#0f172a">Total estimado: ${(total / 1000).toFixed(2)} s</text></svg>`;
+        }<text x="210" y="${22 + arr.length * 32}" font-size="11.5" font-weight="700" fill="#F25C1F">Total estimado: ${(total / 1000).toFixed(2)} s</text></svg>`;
         bindTip(document.getElementById('svg-latency'));
       };
       document.getElementById('lat-btns').addEventListener('click', (e) => {
@@ -497,7 +490,7 @@ FROM baggage_claims_unique;`
         document.getElementById('finops-kpis').innerHTML = `
           <div class="mini-card"><div class="kpi-lbl">TCO mensual aprox.</div><div class="kpi-val" style="color:var(--blue)">$${Math.round(total).toLocaleString('es-ES')}</div></div>
           <div class="mini-card"><div class="kpi-lbl">Re-embedear histórico</div><div class="kpi-val" style="color:var(--amber)">$${migCost.toFixed(2)}</div></div>`;
-        const parts = [['LLM Input', llmIn, '#1d4ed8'], ['LLM Output', llmOut, '#0891b2'], ['Streaming+Vec', infra, '#0f172a'], ['Embeddings', emb, '#F25C1F']];
+        const parts = [['LLM Input', llmIn, '#F25C1F'], ['LLM Output', llmOut, '#F2F2F0'], ['Streaming+Vec', infra, 'rgba(242,242,240,0.34)'], ['Embeddings', emb, 'rgba(242,92,31,0.5)']];
         let x0 = 0;
         document.getElementById('svg-finops').innerHTML = `<svg viewBox="0 0 420 62" width="420" height="62">${
           parts.map(([n, v, c]) => {
@@ -505,7 +498,7 @@ FROM baggage_claims_unique;`
             const s = `<rect x="${x0}" y="8" width="${w}" height="24" fill="${c}" data-tip="<strong>${n}</strong>: $${Math.round(v)}/mes" style="cursor:pointer"/>`;
             x0 += w; return s;
           }).join('')
-        }<text x="0" y="52" font-size="10.5" fill="rgba(242,242,240,0.68)">Azul: LLM In · Cian: LLM Out · Negro: Infra · Verde: Embeddings</text></svg>`;
+        }<text x="0" y="52" font-size="10.2" fill="rgba(242,242,240,0.72)">Naranja: LLM In · Blanco: LLM Out · Gris: Infra · Tenue: Embeddings</text></svg>`;
         bindTip(document.getElementById('svg-finops'));
       };
       ['f-q','f-hit','f-ch','f-tier','f-hist'].forEach(id => document.getElementById(id).addEventListener('input', updateFinOps));
@@ -529,10 +522,10 @@ FROM baggage_claims_unique;`
         };
         const poly = vals.map((v, i) => pt(i, v).join(',')).join(' ');
         document.getElementById('svg-radar').innerHTML = `<svg viewBox="0 0 260 250" width="260" height="250">
-          ${[33, 66, 100].map(lv => `<polygon points="${[0,1,2,3,4,5].map(i => pt(i, lv).join(',')).join(' ')}" fill="none" stroke="#e2e8f0"/>`).join('')}
-          ${radLabels.map((l, i) => { const [x,y] = pt(i, 118); return `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(242,242,240,0.68)">${l}</text>`; }).join('')}
-          <polygon points="${poly}" fill="rgba(29,78,216,0.2)" stroke="#1d4ed8" stroke-width="2"/>
-          ${vals.map((v, i) => { const [x,y] = pt(i, v); return `<circle cx="${x}" cy="${y}" r="4" fill="#1d4ed8" data-tip="${radLabels[i]}: ${v}%"/>`; }).join('')}
+          ${[33, 66, 100].map(lv => `<polygon points="${[0,1,2,3,4,5].map(i => pt(i, lv).join(',')).join(' ')}" fill="none" stroke="rgba(242,242,240,0.16)"/>`).join('')}
+          ${radLabels.map((l, i) => { const [x,y] = pt(i, 118); return `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(242,242,240,0.78)">${l}</text>`; }).join('')}
+          <polygon points="${poly}" fill="rgba(242,92,31,0.22)" stroke="#F25C1F" stroke-width="2"/>
+          ${vals.map((v, i) => { const [x,y] = pt(i, v); return `<circle cx="${x}" cy="${y}" r="4" fill="#F25C1F" data-tip="${radLabels[i]}: ${v}%"/>`; }).join('')}
         </svg>`;
         bindTip(document.getElementById('svg-radar'));
         document.getElementById('radar-desc').innerHTML = `<h4 style="margin:0 0 6px">${k.toUpperCase()}</h4><p style="font-size:13px;color:var(--muted);margin:0">${desc}</p>`;
@@ -571,21 +564,24 @@ FROM baggage_claims_unique;`
 
       // OpenTelemetry spans
       const spans = [
-        ['Web → Kafka prompt-raw', 45, '#0f172a', 'Ingesta del prompt de usuario con session_id.'],
-        ['Flink Enrich', 90, '#0891b2', 'Cruce con estado del vuelo 1023 y perfil del pasajero.'],
-        ['Embed + Vector Search', 210, '#1d4ed8', 'Búsqueda híbrida (Denso + BM25) con pre-filtro ACL.'],
+        ['Web → Kafka prompt-raw', 45, 'rgba(242,242,240,0.34)', 'Ingesta del prompt de usuario con session_id.'],
+        ['Flink Enrich', 90, 'rgba(242,242,240,0.52)', 'Cruce con estado del vuelo 1023 y perfil del pasajero.'],
+        ['Embed + Vector Search', 210, 'rgba(242,242,240,0.72)', 'Búsqueda híbrida (Denso + BM25) con pre-filtro ACL.'],
         ['Rerank', 160, '#F25C1F', 'Cross-Encoder ordena los 5 mejores chunks.'],
-        ['LLM Generation', 1100, '#1d4ed8', 'Síntesis con citas; 640 in / 140 out tokens.'],
-        ['Morphir Post-Process', 120, '#d97706', 'Verifica importe $100/día y etiqueta de equipaje.']
+        ['LLM Generation', 1100, '#F25C1F', 'Síntesis con citas; 640 in / 140 out tokens.'],
+        ['Morphir Post-Process', 120, 'rgba(242,242,240,0.62)', 'Verifica importe $100/día y etiqueta de equipaje.']
       ];
+      const otelTotal = spans.reduce((acc, s) => acc + s[1], 0);
+      let otelAcc = 0;
       document.getElementById('svg-otel').innerHTML = `<svg viewBox="0 0 760 195" width="760" height="195">${
         spans.map((s, i) => {
-          const x = 195 + (i * 55);
-          const w = Math.max(24, s[1] / 3.2);
+          const x = 195 + (otelAcc / otelTotal) * 485;
+          const w = Math.max(14, (s[1] / otelTotal) * 485);
+          otelAcc += s[1];
           return `<g class="otel-span" data-si="${i}" style="cursor:pointer" data-tip="Clic para inspeccionar ${s[0]}">
-            <text x="8" y="${26 + i * 30}" font-size="11.5" fill="#0f172a">${s[0]}</text>
+            <text x="8" y="${26 + i * 30}" font-size="11.5" fill="#F2F2F0">${s[0]}</text>
             <rect x="${x}" y="${12 + i * 30}" width="${w}" height="17" rx="4" fill="${s[2]}"/>
-            <text x="${x + w + 6}" y="${24 + i * 30}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.68)">${s[1]}ms</text>
+            <text x="${x + w + 6}" y="${24 + i * 30}" font-size="10.5" font-family="JetBrains Mono" fill="rgba(242,242,240,0.72)">${s[1]}ms</text>
           </g>`;
         }).join('')
       }</svg>`;
@@ -602,7 +598,7 @@ FROM baggage_claims_unique;`
         const obj = {
           trace_id: 'tr_9f81c2e4',
           session_id: 'ses_4410',
-          agent_id: 'conflyent-support-v3',
+          agent_id: 'aerodata-support-v3',
           timestamp_utc: '2026-12-18T00:00:00Z',
           trigger_user: m ? 'usr_***@****.***' : 'ana.gomez@ejemplo.es',
           payment_card: m ? '****-****-****-4242' : '4532-0192-8831-4242',
@@ -757,15 +753,15 @@ FROM baggage_claims_unique;`
 
       const glossary = [
         ['RAG', 'Retrieval/Vectores', 'Retrieval-Augmented Generation: añade contexto externo relevante al prompt.'],
-        ['Data Streaming', 'Streaming/Streaming / Kafka', 'Procesamiento continuo de eventos en tiempo real en lugar de lotes.'],
-        ['Apache Kafka', 'Streaming/Streaming / Kafka', 'Plataforma distribuida de streaming de eventos y tópicos duraderos.'],
-        ['Apache Flink', 'Streaming/Streaming / Kafka', 'Motor de procesamiento de streams con estado y Flink SQL.'],
-        ['CDC', 'Streaming/Streaming / Kafka', 'Change Data Capture: captura cambios de BD en vivo.'],
-        ['Transactional Outbox', 'Streaming/Streaming / Kafka', 'Patrón para emitir eventos de forma atómica con la transacción.'],
-        ['Schema Registry', 'Streaming/Streaming / Kafka', 'Control de esquemas, versiones y reglas de calidad en Kafka.'],
-        ['Log Compaction', 'Streaming/Streaming / Kafka', 'Retiene el último valor por clave en un tópico.'],
-        ['Tombstone', 'Streaming/Streaming / Kafka', 'Registro con valor null que señala borrado en Kafka.'],
-        ['DLQ', 'Streaming/Streaming / Kafka', 'Dead Letter Queue para aislar mensajes fallidos.'],
+        ['Data Streaming', 'Streaming / Kafka', 'Procesamiento continuo de eventos en tiempo real en lugar de lotes.'],
+        ['Apache Kafka', 'Streaming / Kafka', 'Plataforma distribuida de streaming de eventos y tópicos duraderos.'],
+        ['Apache Flink', 'Streaming / Kafka', 'Motor de procesamiento de streams con estado y Flink SQL.'],
+        ['CDC', 'Streaming / Kafka', 'Change Data Capture: captura cambios de BD en vivo.'],
+        ['Transactional Outbox', 'Streaming / Kafka', 'Patrón para emitir eventos de forma atómica con la transacción.'],
+        ['Schema Registry', 'Streaming / Kafka', 'Control de esquemas, versiones y reglas de calidad en Kafka.'],
+        ['Log Compaction', 'Streaming / Kafka', 'Retiene el último valor por clave en un tópico.'],
+        ['Tombstone', 'Streaming / Kafka', 'Registro con valor null que señala borrado en Kafka.'],
+        ['DLQ', 'Streaming / Kafka', 'Dead Letter Queue para aislar mensajes fallidos.'],
         ['Embedding', 'Retrieval/Vectores', 'Vector numérico que representa el significado semántico del texto.'],
         ['Chunking', 'Retrieval/Vectores', 'División de documentos en fragmentos manejables para indexar.'],
         ['Overlap', 'Retrieval/Vectores', 'Solapamiento entre chunks contiguos para evitar cortar ideas.'],
