@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streaming RAG &amp; Datos Vivos · corporate.fenix.ninja</title>
+  <meta name="description" content="Arquitectura abierta de RAG en tiempo real: ingesta CDC, chunking, búsqueda híbrida, caché semántica, RAGAS, OpenTelemetry y permisos ACL en pre-filtro." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rag.corporate.fenix.ninja/" />
+  <link rel="icon" type="image/png" href="src/logo_unicorn-bg.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=20261218a" />
+</head>
+
+<body>
+  <div id="tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- CABECERA EJECUTIVA COMPACTA -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="hero-badge">⚡ Ingeniería de IA · Arquitectura Event-Driven</span>
+          <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-wider"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#F25C1F;box-shadow:0 0 10px #F25C1F;margin-right:8px;"></span>STREAMING RAG <span style="color:#F25C1F">//</span> CORPORATE.FENIX.NINJA</h1>
+          <p class="hero-sub">
+            Cómo diseñar, gobernar, evaluar y escalar aplicaciones de IA generativa con datos frescos en movimiento usando Apache Kafka, Apache Flink, búsqueda híbrida, post-procesamiento desacoplado y controles FinOps.
+          </p>
+        </div>
+        <button id="btn-reset-storage" class="btn btn-sm" title="Borrar preferencias y progreso guardado">↺ Reiniciar progreso</button>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-pill">
+          <div class="kpi-val" style="color:var(--blue)">90%</div>
+          <div class="kpi-lbl">Datos empresariales no estructurados (IDC)</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-val" style="color:var(--cyan)">120+ / 80+</div>
+          <div class="kpi-lbl">Conectores preconstruidos / gestionados</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-val" style="color:var(--emerald)">4 pasos</div>
+          <div class="kpi-lbl">Augmentation · Inference · Workflows · Post</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-val" style="color:var(--amber)">14 prompts</div>
+          <div class="kpi-lbl">Plantillas listas para producción</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-val" style="color:var(--navy)">32 términos</div>
+          <div class="kpi-lbl">Glosario técnico y operativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN PEGAJOSA -->
+  <nav class="sticky-nav" aria-label="Navegación principal">
+    <div class="container">
+      <div class="nav-scroll" role="tablist">
+        <button class="tab-btn active" data-tab="inicio" role="tab" aria-selected="true">1. Inicio y Fundamentos</button>
+        <button class="tab-btn" data-tab="ingesta" role="tab" aria-selected="false">2. Ingesta y Chunking</button>
+        <button class="tab-btn" data-tab="retrieval" role="tab" aria-selected="false">3. Retrieval y Workflows</button>
+        <button class="tab-btn" data-tab="resiliencia" role="tab" aria-selected="false">4. Resiliencia y FinOps</button>
+        <button class="tab-btn" data-tab="evaluacion" role="tab" aria-selected="false">5. Evaluación y Observabilidad</button>
+        <button class="tab-btn" data-tab="seguridad" role="tab" aria-selected="false">6. Seguridad y Gobernanza</button>
+        <button class="tab-btn" data-tab="prompts" role="tab" aria-selected="false">7. Prompts, Glosario y Plan</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- =========================================================
+         PESTAÑA 1: INICIO Y FUNDAMENTOS
+         ========================================================= -->
+    <section id="tab-inicio" class="tab-panel active">
+      <div class="rag-audio-slot" data-audio-tab="inicio"></div>
+
+      <div class="card p-5 sm:p-6" style="border-color: rgba(242,92,31,0.45) !important;">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="badge">Criterio Cero Humo · fenix.ninja</span>
+          <h3 class="text-sm sm:text-base font-bold">Cuándo NO necesitas Kafka + Flink (y cuándo sí)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mt-3">
+          <div class="p-4 rounded-xl bg-[#F5F7FB] border border-slate-200">
+            <strong style="color:#F2F2F0;">NO montes Data Streaming si…</strong>
+            <p class="text-slate-500 mt-1 leading-relaxed">Tus documentos cambian una vez al día o a la semana y tienes menos de 50.000 archivos. Un webhook sencillo + <code>pgvector</code> o Qdrant con borrado por ID (tombstones) cuesta una fracción y se mantiene en horas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <strong style="color:#F25C1F;">SÍ necesitas Streaming RAG cuando…</strong>
+            <p class="text-slate-500 mt-1 leading-relaxed">El contexto cambia cada segundo (stock, vuelos, fraude, precios, tickets en vivo) y responder con datos obsoletos o permisos revocados genera pérdida económica o incumplimiento legal.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulador AeroData -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulador de aerolínea «AeroData»: ¿por qué falla un LLM sin streaming?</h2>
+            <p class="card-sub">Caso: Vuelo 1023 desde Nueva York (cinta 5). Retraso &gt;12h = $100/día para esenciales; pérdida = compensación por contenido.</p>
+          </div>
+          <div class="btn-group" id="conflyent-modes">
+            <button class="btn btn-sm" data-mode="llm">A) LLM aislado</button>
+            <button class="btn btn-sm" data-mode="batch">B) RAG Batch/Estático</button>
+            <button class="btn btn-sm active-blue" data-mode="stream">C) RAG en Streaming + Post-proceso</button>
+          </div>
+        </div>
+        <div id="conflyent-chat" class="chat-box"></div>
+        <div id="conflyent-meta" class="callout" style="margin-top:12px"></div>
+      </div>
+
+      <!-- 5 Problemas + 4 Pilares -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">5 problemas empresariales de datos y 4 pilares de la plataforma</h2>
+        </div>
+        <div class="grid-5" style="margin-bottom:16px">
+          <div class="mini-card"><h4>1. ETL Batch</h4><p>Falta de contexto en tiempo real por pipelines nocturnos lentos.</p></div>
+          <div class="mini-card"><h4>2. Silos heterogéneos</h4><p>Datos repartidos en S3, CRM, ERP y bases relacionales.</p></div>
+          <div class="mini-card"><h4>3. Baja calidad</h4><p>Duplicados, formatos inconsistentes y registros obsoletos.</p></div>
+          <div class="mini-card"><h4>4. Débil gobernanza</h4><p>Sin linaje, trazabilidad ni reglas PII para confiar en la IA.</p></div>
+          <div class="mini-card"><h4>5. Acoplamiento</h4><p>Integraciones rígidas que impiden cambiar de LLM o vector store.</p></div>
+        </div>
+        <div class="grid-4">
+          <div class="mini-card" style="border-top:3px solid var(--blue)"><h4>Stream</h4><p>Captura y comparte eventos continuos en movimiento hacia apps de IA.</p></div>
+          <div class="mini-card" style="border-top:3px solid var(--cyan)"><h4>Connect (120+)</h4><p>Más de 120 conectores preconstruidos (80+ totalmente gestionados) sin código.</p></div>
+          <div class="mini-card" style="border-top:3px solid var(--emerald)"><h4>Process (Apache Flink)</h4><p>Transforma, filtra, enriquece y ejecuta <span class="mono">ML_PREDICT</span> en vuelo.</p></div>
+          <div class="mini-card" style="border-top:3px solid var(--amber)"><h4>Govern</h4><p>Schema Registry, etiquetas de campo, linaje, reglas de calidad y RBAC.</p></div>
+        </div>
+      </div>
+
+      <!-- Diagrama SVG interactivo 4 fases -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pipeline RAG en 4 fases (haz clic en cada fase)</h2>
+            <p class="card-sub">Arquitectura desacoplada orientada a eventos: cada equipo evoluciona su etapa de forma independiente.</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-rag-4steps"></div>
+        <div id="rag-step-detail" class="callout callout-blue" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Asistente de Decisión de Arquitectura -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Asistente de Decisión de Arquitectura</h2>
+            <p class="card-sub">Ajusta 5 variables de tu caso de uso para identificar la estrategia recomendada y sus riesgos.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field"><div class="field-row"><label for="ad-fresh">Frescura de datos requerida</label><span id="ad-fresh-v" class="mono">Alta (seg/min)</span></div><input id="ad-fresh" type="range" min="1" max="3" value="3" /></div>
+            <div class="field"><div class="field-row"><label for="ad-cite">Necesidad de citas / trazabilidad</label><span id="ad-cite-v" class="mono">Alta</span></div><input id="ad-cite" type="range" min="1" max="3" value="3" /></div>
+            <div class="field"><div class="field-row"><label for="ad-exact">Códigos exactos / IDs / SKUs</label><span id="ad-exact-v" class="mono">Media</span></div><input id="ad-exact" type="range" min="1" max="3" value="2" /></div>
+            <div class="field"><div class="field-row"><label for="ad-multi">Complejidad multi-salto / relaciones</label><span id="ad-multi-v" class="mono">Media</span></div><input id="ad-multi" type="range" min="1" max="3" value="2" /></div>
+            <div class="field"><div class="field-row"><label for="ad-vol">Volumen diario de consultas</label><span id="ad-vol-v" class="mono">Alto (&gt;50K/día)</span></div><input id="ad-vol" type="range" min="1" max="3" value="3" /></div>
+          </div>
+          <div id="ad-output" class="mini-card" style="background:#f8fafc"></div>
+        </div>
+      </div>
+
+      <!-- Tabla comparativa -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px">Comparativa de estrategias de contextualización</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Estrategia</th><th>Frescura</th><th>Trazabilidad / Citas</th><th>Coste por consulta</th><th>Riesgo principal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>RAG en Streaming</strong></td><td>Segundos (eventos)</td><td>Muy alta (chunk + hash)</td><td>Bajo–Medio</td><td>Complejidad operativa si falta gobernanza</td></tr>
+              <tr><td><strong>Fine-Tuning / LoRA</strong></td><td>Estática (foto fija)</td><td>Baja / indirecta</td><td>Bajo en inferencia</td><td>Olvido catastrófico y alucinación de hechos</td></tr>
+              <tr><td><strong>Long-Context + Caching</strong></td><td>Media (según caché)</td><td>Media–Alta</td><td>Medio–Alto sin cache hit</td><td>Latencia y coste si el corpus supera 1M tokens</td></tr>
+              <tr><td><strong>GraphRAG + Streaming</strong></td><td>Segundos–Minutos</td><td>Muy alta (rutas/entidades)</td><td>Medio–Alto</td><td>Mantenimiento de ontología y extracción</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 2: INGESTA Y CHUNKING
+         ========================================================= -->
+    <section id="tab-ingesta" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="ingesta"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Flujo CDC / Outbox → Kafka → Flink SQL → Vector Stores</h2>
+            <p class="card-sub">Data Products versionados en Git con Terraform (Schema Specs, Field-Level Tags y Data Rules).</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="svg-cdc-flow"></div>
+        <div class="callout" style="margin-top:12px">
+          <strong>Vector Stores con integración nativa:</strong> MongoDB Atlas · Pinecone · Elasticsearch · SingleStore · Weaviate · Zilliz / Milvus · Couchbase · Neo4j · Qdrant · Azure Cognitive Search.
+        </div>
+      </div>
+
+      <!-- Visor de código CLI / Flink SQL -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">CLI de Streaming, Flink SQL y Data Governance en código</h2>
+          <div class="btn-group" id="code-tabs">
+            <button class="btn btn-sm active-blue" data-code="cli">CLI + ML_PREDICT</button>
+            <button class="btn btn-sm" data-code="actions">Flink Actions + Schema Registry</button>
+          </div>
+        </div>
+        <div id="code-viewer-wrap"></div>
+      </div>
+
+      <!-- Semantificación + ¿Vectorizar o no? -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">¿Vectorizar o no? y Laboratorio de Semantificación</h2>
+            <p class="card-sub">No vectorices identificadores puros ni datos analíticos agregados; transforma registros estructurados a lenguaje natural + metadatos filtrables.</p>
+          </div>
+          <div class="btn-group" id="sem-btns">
+            <button class="btn btn-sm active-blue" data-sem="producto">Producto (Retail)</button>
+            <button class="btn btn-sm" data-sem="vuelo">Vuelo retrasado</button>
+            <button class="btn btn-sm" data-sem="reclamacion">Reclamación equipaje</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="badge b-slate" style="margin-bottom:6px">Registro estructurado (JSON origen)</div>
+            <div id="sem-json" class="code-box"></div>
+          </div>
+          <div>
+            <div class="badge b-emerald" style="margin-bottom:6px">Salida semantificada + Metadatos filtrables</div>
+            <div id="sem-out" class="mini-card" style="background:var(--emerald-soft); border-color:#a7f3d0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laboratorio de Chunking -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Laboratorio interactivo de Chunking y Overlap</h2>
+            <p class="card-sub">Calcula la fragmentación estimada, la sobrecarga de tokens por solapamiento y el riesgo de corte de contexto.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label style="font-size:12.5px;font-weight:600" for="ck-strategy">Estrategia de fragmentación</label>
+              <select id="ck-strategy">
+                <option value="fijo">Tamaño fijo</option>
+                <option value="recursivo" selected>Recursivo por estructura (Markdown/secciones)</option>
+                <option value="semantico">Semántico (por similitud entre frases)</option>
+                <option value="parent">Parent-Child (Small-to-Big)</option>
+                <option value="contextual">Contextual Retrieval (prefijo resumen)</option>
+                <option value="late">Late Chunking (embeddings de largo contexto)</option>
+              </select>
+            </div>
+            <div class="field"><div class="field-row"><label for="ck-doc">Tamaño documento (palabras)</label><span id="ck-doc-v" class="mono">2.400</span></div><input id="ck-doc" type="range" min="400" max="8000" step="200" value="2400" /></div>
+            <div class="field"><div class="field-row"><label for="ck-size">Tamaño de chunk (tokens aprox.)</label><span id="ck-size-v" class="mono">400</span></div><input id="ck-size" type="range" min="120" max="1000" step="40" value="400" /></div>
+            <div class="field"><div class="field-row"><label for="ck-ov">Overlap (%)</label><span id="ck-ov-v" class="mono">15%</span></div><input id="ck-ov" type="range" min="0" max="40" step="5" value="15" /></div>
+          </div>
+          <div>
+            <div class="grid-3" style="margin-bottom:12px">
+              <div class="mini-card"><div class="kpi-lbl">Chunks aprox.</div><div id="ck-out-n" class="kpi-val" style="color:var(--blue)">9</div></div>
+              <div class="mini-card"><div class="kpi-lbl">Tokens indexados</div><div id="ck-out-tok" class="kpi-val" style="color:var(--cyan)">3.600</div></div>
+              <div class="mini-card"><div class="kpi-lbl">Sobrecarga overlap</div><div id="ck-out-oh" class="kpi-val" style="color:var(--amber)">+15%</div></div>
+            </div>
+            <div id="svg-chunks" class="svg-wrap"></div>
+            <div id="ck-note" class="callout" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parsing Multimodal & Tombstones -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px">Parsing Multimodal (Tablas, PDFs y Gráficos)</h3>
+          <p class="card-sub" style="margin-bottom:10px">El texto plano destruye tablas y diagramas complejos.</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--muted)">
+            <li><strong>Tablas PDF:</strong> extrae a Markdown o JSON preservando encabezados en cada chunk.</li>
+            <li><strong>OCR / VLM:</strong> describe gráficos, facturas escaneadas y sellos antes de generar embeddings.</li>
+            <li><strong>Metadatos de origen:</strong> guarda <span class="mono">doc_id</span>, <span class="mono">page</span>, <span class="mono">section</span> y <span class="mono">version</span>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:8px">Borrados, Tombstones y «Embeddings Zombis»</h3>
+          <p class="card-sub" style="margin-bottom:10px">Cumple el derecho al olvido (RGPD) evitando responder con datos eliminados.</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--muted)">
+            <li><strong>Kafka Log Compaction:</strong> emite evento con valor <span class="mono">null</span> (tombstone) por clave de documento.</li>
+            <li><strong>Propagación DELETE:</strong> el Sink Connector borra todos los chunks asociados al <span class="mono">doc_id</span> en el Vector Store.</li>
+            <li><strong>Crypto-shredding:</strong> destruye la clave de cifrado del usuario para invalidar datos históricos en tópicos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 3: RETRIEVAL Y WORKFLOWS
+         ========================================================= -->
+    <section id="tab-retrieval" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="retrieval"></div>
+      <!-- Simulador Búsqueda Híbrida -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulador de Búsqueda Híbrida (Denso + BM25 + RRF)</h2>
+            <p class="card-sub">Observa cómo los embeddings puros fallan con códigos exactos y cómo RRF (<span class="mono">1/(k+rank)</span>) equilibra ambos mundos.</p>
+          </div>
+          <select id="hyb-query" style="max-width:340px">
+            <option value="clm">Reclamación código CLM-8841</option>
+            <option value="flt">Vuelo 1023 retraso 14h cinta 5</option>
+            <option value="mil">¿Puedo usar millas para business y 2ª maleta?</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="field"><div class="field-row"><label for="hyb-alpha">Peso α (0 = puro léxico BM25 · 1 = puro semántico Denso)</label><span id="hyb-alpha-v" class="mono">0.50</span></div><input id="hyb-alpha" type="range" min="0" max="1" step="0.1" value="0.5" /></div>
+          <div class="field"><div class="field-row"><label for="hyb-k">Parámetro k de RRF</label><span id="hyb-k-v" class="mono">60</span></div><input id="hyb-k" type="range" min="10" max="100" step="10" value="60" /></div>
+        </div>
+        <div id="svg-hybrid" class="svg-wrap"></div>
+      </div>
+
+      <!-- Workflows Agénticos -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px">Workflows Agénticos y descomposición en 4 pasos (AeroData)</h2>
+        <p class="card-sub" style="margin-bottom:14px">Consulta compuesta: <em>«¿Puedo usar mis millas o puntos de tarjeta para hacer upgrade a primera y añadir una segunda maleta?»</em></p>
+        <div class="grid-4" style="margin-bottom:14px">
+          <div class="mini-card"><h4>Paso 1 · Upgrade</h4><p>RAG contra horarios: Vuelo A tiene Primera por $1.500 o 20K millas.</p></div>
+          <div class="mini-card"><h4>Paso 2 · 2ª Maleta</h4><p>Consulta política no estructurada de equipaje según clase del billete.</p></div>
+          <div class="mini-card"><h4>Paso 3 · Millas y Puntos</h4><p>Llama microservicio de conversión + BD de millas + BD puntos tarjeta.</p></div>
+          <div class="mini-card"><h4>Paso 4 · Síntesis LLM</h4><p>Consolida respuestas verificadas y presenta opciones claras al pasajero.</p></div>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card"><h4>Patrones modernos</h4><p><strong>CRAG</strong> (corrige retrieval pobre), <strong>Self-RAG</strong> (auto-critica) y <strong>CoT / ToT</strong>.</p></div>
+          <div class="mini-card"><h4>Frameworks y API</h4><p>LangChain (<span class="mono">SQLBuilderChain</span>), LangGraph, AutoGen, CrewAI, Vertex AI y <strong>Flink Table API</strong> (Java/Python).</p></div>
+          <div class="mini-card"><h4>Protocolos estándar</h4><p><strong>MCP</strong> (herramientas y contexto) y <strong>A2A</strong> (interoperabilidad entre agentes).</p></div>
+        </div>
+      </div>
+
+      <!-- Memoria Conversacional + Caché Semántica -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px">Memoria Conversacional en 3 capas</h3>
+          <div class="mini-card" style="margin-bottom:8px"><h4>1. Corto plazo (sesión)</h4><p>Ventana activa almacenada en <strong>Kafka + Redis</strong> por <span class="mono">session_id</span>.</p></div>
+          <div class="mini-card" style="margin-bottom:8px"><h4>2. Episódica</h4><p>Resumen de interacciones previas e incidencias cerradas del pasajero.</p></div>
+          <div class="mini-card"><h4>3. Semántica (preferencias)</h4><p>Asiento/idioma/categoría con TTL configurable y consentimiento explícito.</p></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:6px">Simulador de Caché Semántica</h3>
+          <p class="card-sub" style="margin-bottom:10px">Implementable en Redis o tópico compactado en Kafka.</p>
+          <div class="field"><div class="field-row"><label for="cache-th">Umbral similitud coseno</label><span id="cache-th-v" class="mono">0.90</span></div><input id="cache-th" type="range" min="0.75" max="0.98" step="0.01" value="0.90" /></div>
+          <div id="svg-cache" class="svg-wrap"></div>
+          <div id="cache-note" class="callout" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- 3 Arquitecturas de Referencia -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3 Arquitecturas de Referencia Interactivas</h2>
+            <p class="card-sub">Selecciona un caso real para visualizar su topología end-to-end.</p>
+          </div>
+          <div class="btn-group" id="ref-btns">
+            <button class="btn btn-sm active-blue" data-ref="retail">1. Retail / Recomendación</button>
+            <button class="btn btn-sm" data-ref="stocks">2. Sentimiento Bursátil</button>
+            <button class="btn btn-sm" data-ref="jobs">3. Portal de Empleo</button>
+          </div>
+        </div>
+        <div id="svg-ref-arch" class="svg-wrap"></div>
+        <div id="ref-note" class="callout" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 4: RESILIENCIA Y FINOPS
+         ========================================================= -->
+    <section id="tab-resiliencia" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="resiliencia"></div>
+      <!-- Post-proceso & Morphir -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:6px">Post-Procesamiento Desacoplado y Reglas Morphir (Flink SQL)</h2>
+        <p class="card-sub" style="margin-bottom:12px">3 pasos independientes: (1) cumplimiento de políticas, (2) verificación de IDs/etiquetas de equipaje y (3) validaciones adicionales del equipo de compliance.</p>
+        <div class="grid-2">
+          <div>
+            <div class="field"><div class="field-row"><label for="m-amt">Importe reclamación ($)</label><span id="m-amt-v" class="mono">$850</span></div><input id="m-amt" type="range" min="100" max="5000" step="50" value="850" /></div>
+            <div class="field"><label style="font-size:12.5px;font-weight:600" for="m-loc">Ubicación</label><select id="m-loc"><option value="JFK">JFK (Normal)</option><option value="MAD">MAD (Normal)</option><option value="XX-BLK">XX-BLK (En blacklist)</option></select></div>
+            <div class="field"><div class="field-row"><label for="m-hr">Hora reclamación (0–23h)</label><span id="m-hr-v" class="mono">14:00</span></div><input id="m-hr" type="range" min="0" max="23" value="14" /></div>
+            <div id="m-verdict" class="callout callout-emerald"></div>
+          </div>
+          <div class="code-box"><button class="code-copy" data-copy-target="morphir-sql">Copiar</button><span id="morphir-sql">SELECT claim_id, account_id, amount, location, claim_time
+FROM transactions
+WHERE amount &gt; 1000
+   OR location IN ('XX-BLK', 'YY-RISK')
+   OR claim_time NOT BETWEEN '06:00' AND '22:00';</span></div>
+        </div>
+      </div>
+
+      <!-- Waterfall Latencia -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Presupuesto de Latencia (Waterfall SVG)</h2>
+            <p class="card-sub">Balance entre velocidad y precisión según nivel de usuario (incluye impacto opcional de Flink <span class="mono">Window</span>).</p>
+          </div>
+          <div class="btn-group" id="lat-btns">
+            <button class="btn btn-sm" data-lat="fast">A) Caché rápida (~1s)</button>
+            <button class="btn btn-sm active-blue" data-lat="bal">B) Balanceado (~3s)</button>
+            <button class="btn btn-sm" data-lat="vip">C) VIP / Platinum (~8s)</button>
+          </div>
+        </div>
+        <div id="svg-latency" class="svg-wrap"></div>
+      </div>
+
+      <!-- Simulador FinOps y TCO -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulador FinOps y TCO Mensual (Estimación ilustrativa)</h2>
+            <p class="card-sub">Los costes son rangos orientativos basados en tarifas configurables; úsalos para dimensionar órdenes de magnitud.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field"><div class="field-row"><label for="f-q">Consultas / día</label><span id="f-q-v" class="mono">20.000</span></div><input id="f-q" type="range" min="1000" max="100000" step="1000" value="20000" /></div>
+            <div class="field"><div class="field-row"><label for="f-hit">% Hit caché semántica</label><span id="f-hit-v" class="mono">35%</span></div><input id="f-hit" type="range" min="0" max="75" step="5" value="35" /></div>
+            <div class="field"><div class="field-row"><label for="f-ch">Chunks / consulta</label><span id="f-ch-v" class="mono">5</span></div><input id="f-ch" type="range" min="2" max="12" value="5" /></div>
+            <div class="field"><label style="font-size:12.5px;font-weight:600" for="f-tier">Tier de modelo LLM</label><select id="f-tier"><option value="eco">Económico ($0.30 / $1.20 por 1M tok)</option><option value="bal" selected>Equilibrado ($2.00 / $8.00 por 1M tok)</option><option value="rea">Razonamiento ($6.00 / $20.00 por 1M tok)</option></select></div>
+            <div class="field"><div class="field-row"><label for="f-hist">Docs históricos (migración embeddings)</label><span id="f-hist-v" class="mono">500K docs</span></div><input id="f-hist" type="range" min="50" max="2000" step="50" value="500" /></div>
+          </div>
+          <div>
+            <div id="finops-kpis" class="grid-2" style="margin-bottom:12px"></div>
+            <div id="svg-finops" class="svg-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Tarjetas de Resiliencia -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px">Resiliencia en Producción (Event-Driven)</h2>
+        <div class="grid-3">
+          <div class="mini-card"><h4>Backpressure y Rate Limiting</h4><p>Controla ráfagas por partición en Kafka para no saturar cuotas de API del LLM.</p></div>
+          <div class="mini-card"><h4>Dead Letter Queue (<span class="mono">*-dlq</span>)</h4><p>Aísla eventos malformados o con timeout sin bloquear la partición principal.</p></div>
+          <div class="mini-card"><h4>Idempotencia y deduplicación</h4><p>Claves únicas y Flink Actions para evitar dobles reembolsos o chunks duplicados.</p></div>
+          <div class="mini-card"><h4>Circuit Breakers (429 / 5xx)</h4><p>Conmutación automática a modelo secundario o respuesta segura en caché.</p></div>
+          <div class="mini-card"><h4>Evolución de esquemas</h4><p>Reglas <span class="mono">BACKWARD</span>, <span class="mono">FORWARD</span> y <span class="mono">FULL_TRANSITIVE</span> en Schema Registry.</p></div>
+          <div class="mini-card"><h4>Multi-región y Replay</h4><p>Reprocesa eventos históricos de Kafka tras mejorar el chunking o modelo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 5: EVALUACIÓN Y OBSERVABILIDAD
+         ========================================================= -->
+    <section id="tab-evaluacion" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="evaluacion"></div>
+      <!-- Radar RAG Triad + RAGAS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">RAG Triad + Métricas RAGAS (Radar SVG)</h2>
+            <p class="card-sub">Compara perfiles arquitectónicos en 6 dimensiones operativas.</p>
+          </div>
+          <div class="btn-group" id="radar-btns">
+            <button class="btn btn-sm" data-rad="naive">RAG Ingenuo</button>
+            <button class="btn btn-sm" data-rad="hybrid">Híbrido + Rerank</button>
+            <button class="btn btn-sm active-blue" data-rad="stream">Streaming RAG + Guardrails</button>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:center">
+          <div id="svg-radar" style="display:flex;justify-content:center"></div>
+          <div id="radar-desc" class="mini-card" style="background:#f8fafc"></div>
+        </div>
+      </div>
+
+      <!-- Retrieval Metrics interactivo -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:6px">Métricas de Retrieval interactivas (Recall@K, Precision@K, MRR, nDCG@K)</h2>
+        <p class="card-sub" style="margin-bottom:12px">Marca o desmarca qué documentos devueltos son relevantes para ver las 4 fórmulas actualizadas al instante (suponiendo 3 relevantes totales en el corpus).</p>
+        <div class="grid-2">
+          <div id="ret-docs"></div>
+          <div id="ret-metrics" class="grid-2" style="align-content:start"></div>
+        </div>
+      </div>
+
+      <!-- CI/CD + OpenTelemetry Waterfall -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:6px">Trazas OpenTelemetry (haz clic en cada span)</h2>
+        <p class="card-sub" style="margin-bottom:12px">Pipeline CI/CD: Golden Dataset + LLM-as-a-Judge (vigilando sesgo de longitud/posición) con bloqueos automáticos en merge si cae Faithfulness.</p>
+        <div id="svg-otel" class="svg-wrap"></div>
+        <div id="otel-detail" class="callout callout-blue" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Auditoría Inalterable JSON -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Auditoría Inalterable (<span class="mono">append-only</span>) con cadena hash</h2>
+            <p class="card-sub">La observabilidad debe residir en la infraestructura de orquestación, nunca depender solo del autodiagnóstico del LLM.</p>
+          </div>
+          <label class="btn btn-sm"><input id="audit-mask" type="checkbox" checked /> Enmascarar PII/PCI</label>
+        </div>
+        <div class="code-box"><button class="code-copy" data-copy-target="audit-json">Copiar</button><span id="audit-json"></span></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 6: SEGURIDAD Y GOBERNANZA
+         ========================================================= -->
+    <section id="tab-seguridad" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="seguridad"></div>
+      <!-- Permission-Aware RAG -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulador Permission-Aware RAG (Pre-filtro vs. Post-filtro)</h2>
+            <p class="card-sub">Comprueba por qué filtrar permisos <em>después</em> de la búsqueda vectorial genera fugas o respuestas vacías.</p>
+          </div>
+          <div class="btn-group">
+            <select id="acl-role" style="width:auto">
+              <option value="pasajero">Pasajero estándar</option>
+              <option value="soporte">Agente de soporte</option>
+              <option value="auditor">Auditor de fraude</option>
+              <option value="rrhh">Empleado RR. HH.</option>
+            </select>
+            <select id="acl-mode" style="width:auto">
+              <option value="post">Post-filtro (PELIGROSO)</option>
+              <option value="pre" selected>Pre-filtro en índice (SEGURO)</option>
+            </select>
+          </div>
+        </div>
+        <div id="acl-output"></div>
+      </div>
+
+      <!-- HITL Simulator -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:6px">Simulador de Supervisión Humana (Human-in-the-Loop / HITL)</h2>
+        <p class="card-sub" style="margin-bottom:12px">Determina dinámicamente cuándo ejecutar, reintentar con CRAG o pausar para aprobación humana.</p>
+        <div class="grid-2">
+          <div>
+            <div class="field"><div class="field-row"><label for="h-amt">Importe reclamación ($)</label><span id="h-amt-v" class="mono">$450</span></div><input id="h-amt" type="range" min="0" max="5000" step="50" value="450" /></div>
+            <div class="field"><div class="field-row"><label for="h-faith">Puntuación Faithfulness</label><span id="h-faith-v" class="mono">0.91</span></div><input id="h-faith" type="range" min="0.4" max="1" step="0.01" value="0.91" /></div>
+            <div class="field"><div class="field-row"><label for="h-inj">Riesgo de Prompt Injection (0–100)</label><span id="h-inj-v" class="mono">15</span></div><input id="h-inj" type="range" min="0" max="100" value="15" /></div>
+            <label class="check-row"><input id="h-irrev" type="checkbox" /> <span>Acción irreversible (transferencia o borrado)</span></label>
+          </div>
+          <div id="hitl-verdict" class="mini-card"></div>
+        </div>
+      </div>
+
+      <!-- OWASP Top 10 LLM/RAG -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px">OWASP Top 10 para LLM y RAG en Streaming</h2>
+        <div id="owasp-acc"></div>
+      </div>
+
+      <!-- Checklist RGPD / EU AI Act -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Checklist de Cumplimiento RGPD / EU AI Act</h2>
+            <p class="card-sub">Guardado automático en tu navegador.</p>
+          </div>
+          <button id="btn-export-comp" class="btn btn-sm btn-emerald">↓ Exportar CSV</button>
+        </div>
+        <div class="prog-track" style="margin-bottom:12px"><div id="comp-prog" class="prog-fill" style="width:0%"></div></div>
+        <div id="comp-list" class="grid-2"></div>
+      </div>
+
+      <!-- 10 Anti-patrones -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px">10 Anti-patrones Críticos de RAG en Streaming</h2>
+        <div class="grid-2" id="antipatterns-grid"></div>
+      </div>
+    
+      <div class="card p-5 sm:p-6" style="border-color: rgba(242,92,31,0.45) !important;">
+        <span class="badge mb-2">Ecosistema corporate.fenix.ninja</span>
+        <h3 class="text-base sm:text-lg font-bold mb-3">Continúa con FinOps, QualityOps y EU AI Act</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="https://roi-ai.corporate.fenix.ninja/" target="_blank" rel="noopener noreferrer" class="bridge-card">
+            <div><span class="badge mb-2">FinOps</span><h4 class="text-sm font-bold">ROI-AI</h4><p class="text-xs text-slate-500 mt-1">Simulador a 36 meses y Sprint IA de 5 días.</p></div>
+            <span class="bridge-cta">Abrir en nueva ventana ↗</span>
+          </a>
+          <a href="https://qualityops.corporate.fenix.ninja/" target="_blank" rel="noopener noreferrer" class="bridge-card">
+            <div><span class="badge mb-2">QA &amp; AppSec</span><h4 class="text-sm font-bold">QualityOps 2026</h4><p class="text-xs text-slate-500 mt-1">CI/CD, DORA, matriz RACI y OWASP IA.</p></div>
+            <span class="bridge-cta">Abrir en nueva ventana ↗</span>
+          </a>
+          <a href="https://europa.fenix.ninja/herramientas" target="_blank" rel="noopener noreferrer" class="bridge-card">
+            <div><span class="badge mb-2">Legal UE</span><h4 class="text-sm font-bold">Europa · EU AI Act</h4><p class="text-xs text-slate-500 mt-1">Clasificador RIA, 12 checklists AESIA y MCP.</p></div>
+            <span class="bridge-cta">Abrir en nueva ventana ↗</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 7: PROMPTS, GLOSARIO Y PLAN 90 DÍAS
+         ========================================================= -->
+    <section id="tab-prompts" class="tab-panel">
+      <div class="rag-audio-slot" data-audio-tab="prompts"></div>
+      <!-- 14 Prompts -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Biblioteca de 14 Prompts listos para producción</h2>
+          <input id="pr-search" type="text" placeholder="Buscar prompt..." style="max-width:240px" />
+        </div>
+        <div class="btn-group" id="pr-cats" style="margin-bottom:12px"></div>
+        <div id="pr-list" class="grid-2"></div>
+      </div>
+
+      <!-- Glosario 32 términos -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Glosario de 32 términos esenciales</h2>
+          <input id="gl-search" type="text" placeholder="Buscar término..." style="max-width:240px" />
+        </div>
+        <div class="btn-group" id="gl-cats" style="margin-bottom:12px"></div>
+        <div id="gl-list" class="grid-2"></div>
+      </div>
+
+      <!-- Quiz 8 preguntas -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Quiz diagnóstico (8 preguntas)</h2>
+            <p class="card-sub">Evalúa tu dominio de RAG en streaming, seguridad y FinOps.</p>
+          </div>
+          <div class="btn-group">
+            <span id="qz-score" class="badge b-blue">0 / 8</span>
+            <button id="qz-reset" class="btn btn-sm">Reiniciar quiz</button>
+          </div>
+        </div>
+        <div id="qz-wrap"></div>
+      </div>
+
+      <!-- Plan 90 días -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Plan de Despliegue a Producción en 90 Días</h2>
+            <p class="card-sub">Progreso persistido en localStorage.</p>
+          </div>
+          <button id="btn-export-plan" class="btn btn-sm btn-emerald">↓ Exportar Plan a CSV</button>
+        </div>
+        <div class="prog-track" style="margin-bottom:14px"><div id="plan-prog" class="prog-fill" style="width:0%"></div></div>
+        <div id="plan-grid" class="grid-3"></div>
+      </div>
+
+      <!-- Casos de Éxito -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px">Casos de Éxito y Próximos Pasos</h2>
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="mini-card" style="border-left:4px solid var(--blue)">
+            <h4>Notion <span style="font-weight:400;color:var(--subtle)">· Daniel Sternberg, Head of Data and AI</span></h4>
+            <p>Sincroniza cambios de documentos entre bases de datos en tiempo real con Streaming / Kafka y Data Products para acelerar aplicaciones RAG sin gestionar infraestructura compleja.</p>
+          </div>
+          <div class="mini-card" style="border-left:4px solid var(--emerald)">
+            <h4>GEP Worldwide <span style="font-weight:400;color:var(--subtle)">· Nithin Prasad, Engineering Manager</span></h4>
+            <p>Chatbot GenAI en tiempo real para compras y cadena de suministro apoyado en conectores, procesamiento de streams y Stream Governance para datos fiables.</p>
+          </div>
+        </div>
+        <div class="callout callout-amber">
+          <strong>Aviso de vigencia:</strong> la guía original de 2025 mencionaba $400 en créditos de Plataforma de Streaming (Kafka / Redpanda / Event Hubs), el GenAI Hub y el AI Accelerator Program. Verifica en <strong>www.confluent.io</strong> las condiciones vigentes antes de planificar presupuesto.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-10 border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs flex flex-col sm:flex-row justify-between gap-3">
+      <div><strong style="color:#F2F2F0;">Streaming RAG &amp; Datos Vivos</strong> · <a href="https://corporate.fenix.ninja/" target="_blank" rel="noopener noreferrer" style="color:#F25C1F;text-decoration:none;">corporate.fenix.ninja</a></div>
+      <div>Arquitectura abierta agnóstica de proveedor · 100 % client-side.</div>
+    </div>
+  </footer>
+
+  
+  <script src="js/audio-data.js?v=20261218a"></script>
+  <script src="js/audio-player.js?v=20261218a"></script>
+  <script src="js/app.js?v=20261218a"></script>
+</body>
+</html>
