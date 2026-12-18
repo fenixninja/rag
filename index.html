@@ -15,66 +15,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261218b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261218c" />
 </head>
 
 <body>
   <div id="tooltip" role="tooltip" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- CABECERA EJECUTIVA COMPACTA -->
-  <header class="hero-header">
-    <div class="container">
-      <div class="hero-top">
-        <div>
-          <span class="hero-badge">⚡ Ingeniería de IA · Arquitectura Event-Driven</span>
-          <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-wider"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#F25C1F;box-shadow:0 0 10px #F25C1F;margin-right:8px;"></span>STREAMING RAG <span style="color:#F25C1F">//</span> CORPORATE.FENIX.NINJA</h1>
-          <p class="hero-sub">
-            Cómo diseñar, gobernar, evaluar y escalar aplicaciones de IA generativa con datos frescos en movimiento usando Apache Kafka, Apache Flink, búsqueda híbrida, post-procesamiento desacoplado y controles FinOps.
-          </p>
-        </div>
-        <button id="btn-reset-storage" class="btn btn-sm" title="Borrar preferencias y progreso guardado">↺ Reiniciar progreso</button>
-      </div>
+  <!-- CABECERA STICKY COMPACTA (<=64px estilo europa.fenix.ninja) -->
+  <header class="site-header">
+    <div class="container rag-header-bar">
+      <h1 class="rag-brand-title"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F25C1F;box-shadow:0 0 10px #F25C1F;margin-right:6px;"></span>STREAMING RAG <span style="color:#F25C1F">//</span> CORPORATE</h1>
 
-      <div class="kpi-strip">
-        <div class="kpi-pill">
-          <div class="kpi-val" style="color:var(--blue)">90%</div>
-          <div class="kpi-lbl">Datos empresariales no estructurados (IDC)</div>
-        </div>
-        <div class="kpi-pill">
-          <div class="kpi-val" style="color:var(--cyan)">120+ / 80+</div>
-          <div class="kpi-lbl">Conectores preconstruidos / gestionados</div>
-        </div>
-        <div class="kpi-pill">
-          <div class="kpi-val" style="color:var(--emerald)">4 pasos</div>
-          <div class="kpi-lbl">Augmentation · Inference · Workflows · Post</div>
-        </div>
-        <div class="kpi-pill">
-          <div class="kpi-val" style="color:var(--amber)">14 prompts</div>
-          <div class="kpi-lbl">Plantillas listas para producción</div>
-        </div>
-        <div class="kpi-pill">
-          <div class="kpi-val" style="color:var(--navy)">32 términos</div>
-          <div class="kpi-lbl">Glosario técnico y operativo</div>
-        </div>
+      <nav id="rag-nav" class="nav-scroll" role="tablist" aria-label="Navegación principal">
+        <button class="tab-btn active" data-tab="inicio" role="tab" aria-selected="true">1. Inicio</button>
+        <button class="tab-btn" data-tab="ingesta" role="tab" aria-selected="false">2. Ingesta</button>
+        <button class="tab-btn" data-tab="retrieval" role="tab" aria-selected="false">3. Retrieval</button>
+        <button class="tab-btn" data-tab="resiliencia" role="tab" aria-selected="false">4. FinOps</button>
+        <button class="tab-btn" data-tab="evaluacion" role="tab" aria-selected="false">5. Evaluación</button>
+        <button class="tab-btn" data-tab="seguridad" role="tab" aria-selected="false">6. Seguridad</button>
+        <button class="tab-btn" data-tab="prompts" role="tab" aria-selected="false">7. Prompts y Plan</button>
+      </nav>
+
+      <div class="rag-header-actions">
+        <button id="btn-reset-storage" class="rag-reset-btn" title="Borrar preferencias y progreso guardado">↺</button>
+        <button id="mobile-menu-btn" type="button" class="rag-menu-toggle" aria-label="Abrir secciones" aria-expanded="false">
+          <span id="mobile-active-tab">1. Inicio</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
-
-  <!-- NAVEGACIÓN PEGAJOSA -->
-  <nav class="sticky-nav" aria-label="Navegación principal">
-    <div class="container">
-      <div class="nav-scroll" role="tablist">
-        <button class="tab-btn active" data-tab="inicio" role="tab" aria-selected="true">1. Inicio y Fundamentos</button>
-        <button class="tab-btn" data-tab="ingesta" role="tab" aria-selected="false">2. Ingesta y Chunking</button>
-        <button class="tab-btn" data-tab="retrieval" role="tab" aria-selected="false">3. Retrieval y Workflows</button>
-        <button class="tab-btn" data-tab="resiliencia" role="tab" aria-selected="false">4. Resiliencia y FinOps</button>
-        <button class="tab-btn" data-tab="evaluacion" role="tab" aria-selected="false">5. Evaluación y Observabilidad</button>
-        <button class="tab-btn" data-tab="seguridad" role="tab" aria-selected="false">6. Seguridad y Gobernanza</button>
-        <button class="tab-btn" data-tab="prompts" role="tab" aria-selected="false">7. Prompts, Glosario y Plan</button>
-      </div>
-    </div>
-  </nav>
 
   <main class="container">
 
@@ -83,6 +54,35 @@
          ========================================================= -->
     <section id="tab-inicio" class="tab-panel active">
       <div class="rag-audio-slot" data-audio-tab="inicio"></div>
+
+      <div class="card">
+        <span class="hero-badge">⚡ Ingeniería de IA · Arquitectura Event-Driven</span>
+        <p class="hero-sub">
+          Cómo diseñar, gobernar, evaluar y escalar aplicaciones de IA generativa con datos frescos en movimiento usando Apache Kafka, Apache Flink, búsqueda híbrida, post-procesamiento desacoplado y controles FinOps.
+        </p>
+        <div class="kpi-strip">
+          <div class="kpi-pill">
+            <div class="kpi-val">90%</div>
+            <div class="kpi-lbl">Datos empresariales no estructurados (IDC)</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-val">120+ / 80+</div>
+            <div class="kpi-lbl">Conectores preconstruidos / gestionados</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-val">4 pasos</div>
+            <div class="kpi-lbl">Augmentation · Inference · Workflows · Post</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-val">14 prompts</div>
+            <div class="kpi-lbl">Plantillas listas para producción</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-val">32 términos</div>
+            <div class="kpi-lbl">Glosario técnico y operativo</div>
+          </div>
+        </div>
+      </div>
 
       <div class="card p-5 sm:p-6" style="border-color: rgba(242,92,31,0.45) !important;">
         <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -686,6 +686,25 @@ WHERE amount &gt; 1000
   
   <script src="js/audio-data.js?v=20261218b"></script>
   <script src="js/audio-player.js?v=20261218b"></script>
-  <script src="js/app.js?v=20261218b"></script>
+  <script src="js/app.js?v=20261218c"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById('mobile-menu-btn');
+      const nav = document.getElementById('rag-nav');
+      const lbl = document.getElementById('mobile-active-tab');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.addEventListener('click', (e) => {
+        const tab = e.target.closest('.tab-btn');
+        if (!tab) return;
+        if (lbl) lbl.textContent = tab.textContent.trim();
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    })();
+  </script>
 </body>
 </html>
