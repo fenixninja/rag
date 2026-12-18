@@ -116,6 +116,23 @@ code {
   padding-block: 0.45rem;
 }
 
+.rag-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .rag-brand-title {
   margin: 0;
   font-size: clamp(0.66rem, 0.9vw, 0.86rem) !important;
