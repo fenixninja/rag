@@ -1,4 +1,4 @@
-/* Guiones de Audio Briefing (eleven_v4 · español natural) para rag.corporate.fenix.ninja */
+/* Guiones de Audio Briefing (eleven_v4 · español natural) para rag.fenix.ninja */
 
 window.RAG_AUDIO_DATA = {
   tabs: {
