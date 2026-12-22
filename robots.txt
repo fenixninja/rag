@@ -1,25 +1,93 @@
-# rag.fenix.ninja — Search & Frontier AI Discovery Policy
+# rag.fenix.ninja — Search & AI Discovery Policy (SEO + AEO + GEO · Modelo C: GEO Abierto)
+# Actualizado: 2026-12-22 · Verificación oficial de IPs:
+#   OpenAI: https://openai.com/gptbot.json · https://openai.com/searchbot.json · https://openai.com/chatgpt-user.json
+#   Anthropic: https://docs.anthropic.com/en/api/ip-addresses
 # LLMs: https://rag.fenix.ninja/llms.txt
+# Nota: Para estrategia dual (bloquear entrenamiento manteniendo citación en vivo),
+#   cambiar Allow -> Disallow únicamente en el bloque "Entrenamiento / Corpus".
 
 User-agent: *
 Allow: /
 
-User-agent: GPTBot
+# --- Búsqueda IA / Índice y Grounding ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: OAI-AdsBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- Fetch en vivo disparado por el usuario ---
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+# --- Entrenamiento / Corpus y Tokens de Control ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
 User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: MistralBot
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://rag.fenix.ninja/sitemap.xml
