@@ -1,0 +1,231 @@
+{
+  "text": "¡Cuidado con los vectores zombis! Borras un documento, respiras tranquilo... pero sus trozos antiguos siguen vivos en el índice respondiendo a los clientes como si nada. Prueba aquí el laboratorio de fragmentación, solapamiento y borrados limpios para que tu base de datos duerma en paz.",
+  "duration": 17.92,
+  "words": [
+    {
+      "word": "¡Cuidado",
+      "start": 0.06,
+      "end": 0.48
+    },
+    {
+      "word": "con",
+      "start": 0.56,
+      "end": 0.64
+    },
+    {
+      "word": "los",
+      "start": 0.72,
+      "end": 0.8
+    },
+    {
+      "word": "vectores",
+      "start": 0.88,
+      "end": 1.28
+    },
+    {
+      "word": "zombis!",
+      "start": 1.36,
+      "end": 2.24
+    },
+    {
+      "word": "Borras",
+      "start": 2.56,
+      "end": 2.88
+    },
+    {
+      "word": "un",
+      "start": 2.96,
+      "end": 3.04
+    },
+    {
+      "word": "documento,",
+      "start": 3.32,
+      "end": 4.0
+    },
+    {
+      "word": "respiras",
+      "start": 4.08,
+      "end": 4.48
+    },
+    {
+      "word": "tranquilo...",
+      "start": 4.56,
+      "end": 5.76
+    },
+    {
+      "word": "pero",
+      "start": 5.84,
+      "end": 5.96
+    },
+    {
+      "word": "sus",
+      "start": 6.0,
+      "end": 6.16
+    },
+    {
+      "word": "trozos",
+      "start": 6.24,
+      "end": 6.48
+    },
+    {
+      "word": "antiguos",
+      "start": 6.56,
+      "end": 7.2
+    },
+    {
+      "word": "siguen",
+      "start": 7.28,
+      "end": 7.6
+    },
+    {
+      "word": "vivos",
+      "start": 7.64,
+      "end": 7.92
+    },
+    {
+      "word": "en",
+      "start": 8.0,
+      "end": 8.08
+    },
+    {
+      "word": "el",
+      "start": 8.12,
+      "end": 8.16
+    },
+    {
+      "word": "índice",
+      "start": 8.24,
+      "end": 8.56
+    },
+    {
+      "word": "respondiendo",
+      "start": 8.64,
+      "end": 9.2
+    },
+    {
+      "word": "a",
+      "start": 9.24,
+      "end": 9.28
+    },
+    {
+      "word": "los",
+      "start": 9.32,
+      "end": 9.36
+    },
+    {
+      "word": "clientes",
+      "start": 9.44,
+      "end": 9.92
+    },
+    {
+      "word": "como",
+      "start": 10.0,
+      "end": 10.16
+    },
+    {
+      "word": "si",
+      "start": 10.24,
+      "end": 10.32
+    },
+    {
+      "word": "nada.",
+      "start": 10.4,
+      "end": 10.72
+    },
+    {
+      "word": "Prueba",
+      "start": 11.427,
+      "end": 11.6
+    },
+    {
+      "word": "aquí",
+      "start": 11.72,
+      "end": 11.88
+    },
+    {
+      "word": "el",
+      "start": 11.92,
+      "end": 12.0
+    },
+    {
+      "word": "laboratorio",
+      "start": 12.04,
+      "end": 12.56
+    },
+    {
+      "word": "de",
+      "start": 12.6,
+      "end": 12.64
+    },
+    {
+      "word": "fragmentación,",
+      "start": 12.72,
+      "end": 13.68
+    },
+    {
+      "word": "solapamiento",
+      "start": 13.76,
+      "end": 14.4
+    },
+    {
+      "word": "y",
+      "start": 14.44,
+      "end": 14.48
+    },
+    {
+      "word": "borrados",
+      "start": 14.56,
+      "end": 14.96
+    },
+    {
+      "word": "limpios",
+      "start": 15.04,
+      "end": 15.44
+    },
+    {
+      "word": "para",
+      "start": 15.52,
+      "end": 15.68
+    },
+    {
+      "word": "que",
+      "start": 15.76,
+      "end": 15.84
+    },
+    {
+      "word": "tu",
+      "start": 15.92,
+      "end": 16.0
+    },
+    {
+      "word": "base",
+      "start": 16.12,
+      "end": 16.24
+    },
+    {
+      "word": "de",
+      "start": 16.28,
+      "end": 16.32
+    },
+    {
+      "word": "datos",
+      "start": 16.4,
+      "end": 16.8
+    },
+    {
+      "word": "duerma",
+      "start": 16.88,
+      "end": 17.2
+    },
+    {
+      "word": "en",
+      "start": 17.28,
+      "end": 17.36
+    },
+    {
+      "word": "paz.",
+      "start": 17.4,
+      "end": 17.92
+    }
+  ]
+}

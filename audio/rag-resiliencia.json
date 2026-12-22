@@ -1,0 +1,221 @@
+{
+  "text": "¿Por qué tarda cuatro segundos en responder un chat que debería ir como un tiro? Cada pasito suma: buscar, reordenar y redactar. Aquí ves el presupuesto de tiempo al milisegundo y calculas tu coste mensual antes de llevarte un susto en la factura.",
+  "duration": 14.88,
+  "words": [
+    {
+      "word": "¿Por",
+      "start": 0.067,
+      "end": 0.16
+    },
+    {
+      "word": "qué",
+      "start": 0.24,
+      "end": 0.32
+    },
+    {
+      "word": "tarda",
+      "start": 0.4,
+      "end": 0.64
+    },
+    {
+      "word": "cuatro",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "word": "segundos",
+      "start": 1.12,
+      "end": 1.6
+    },
+    {
+      "word": "en",
+      "start": 1.68,
+      "end": 1.76
+    },
+    {
+      "word": "responder",
+      "start": 1.84,
+      "end": 2.16
+    },
+    {
+      "word": "un",
+      "start": 2.24,
+      "end": 2.32
+    },
+    {
+      "word": "chat",
+      "start": 2.4,
+      "end": 2.64
+    },
+    {
+      "word": "que",
+      "start": 2.68,
+      "end": 2.72
+    },
+    {
+      "word": "debería",
+      "start": 2.8,
+      "end": 3.12
+    },
+    {
+      "word": "ir",
+      "start": 3.2,
+      "end": 3.28
+    },
+    {
+      "word": "como",
+      "start": 3.36,
+      "end": 3.44
+    },
+    {
+      "word": "un",
+      "start": 3.48,
+      "end": 3.52
+    },
+    {
+      "word": "tiro?",
+      "start": 3.68,
+      "end": 4.16
+    },
+    {
+      "word": "Cada",
+      "start": 4.48,
+      "end": 4.64
+    },
+    {
+      "word": "pasito",
+      "start": 4.72,
+      "end": 5.12
+    },
+    {
+      "word": "suma:",
+      "start": 5.2,
+      "end": 5.84
+    },
+    {
+      "word": "buscar,",
+      "start": 6.12,
+      "end": 6.56
+    },
+    {
+      "word": "reordenar",
+      "start": 6.64,
+      "end": 7.36
+    },
+    {
+      "word": "y",
+      "start": 7.44,
+      "end": 7.52
+    },
+    {
+      "word": "redactar.",
+      "start": 7.6,
+      "end": 8.64
+    },
+    {
+      "word": "Aquí",
+      "start": 8.72,
+      "end": 8.84
+    },
+    {
+      "word": "ves",
+      "start": 8.88,
+      "end": 9.04
+    },
+    {
+      "word": "el",
+      "start": 9.08,
+      "end": 9.12
+    },
+    {
+      "word": "presupuesto",
+      "start": 9.2,
+      "end": 9.68
+    },
+    {
+      "word": "de",
+      "start": 9.76,
+      "end": 9.84
+    },
+    {
+      "word": "tiempo",
+      "start": 9.88,
+      "end": 10.08
+    },
+    {
+      "word": "al",
+      "start": 10.16,
+      "end": 10.24
+    },
+    {
+      "word": "milisegundo",
+      "start": 10.32,
+      "end": 10.96
+    },
+    {
+      "word": "y",
+      "start": 11.04,
+      "end": 11.12
+    },
+    {
+      "word": "calculas",
+      "start": 11.2,
+      "end": 11.68
+    },
+    {
+      "word": "tu",
+      "start": 11.72,
+      "end": 11.76
+    },
+    {
+      "word": "coste",
+      "start": 11.84,
+      "end": 12.08
+    },
+    {
+      "word": "mensual",
+      "start": 12.2,
+      "end": 12.64
+    },
+    {
+      "word": "antes",
+      "start": 12.84,
+      "end": 13.04
+    },
+    {
+      "word": "de",
+      "start": 13.08,
+      "end": 13.12
+    },
+    {
+      "word": "llevarte",
+      "start": 13.16,
+      "end": 13.52
+    },
+    {
+      "word": "un",
+      "start": 13.6,
+      "end": 13.68
+    },
+    {
+      "word": "susto",
+      "start": 13.76,
+      "end": 13.92
+    },
+    {
+      "word": "en",
+      "start": 13.96,
+      "end": 14.0
+    },
+    {
+      "word": "la",
+      "start": 14.08,
+      "end": 14.12
+    },
+    {
+      "word": "factura.",
+      "start": 14.16,
+      "end": 14.88
+    }
+  ]
+}
