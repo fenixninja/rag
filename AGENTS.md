@@ -36,3 +36,11 @@ description: Reglas obligatorias de diseño, responsive fluido (360px a 2560×14
 ## 4. Verificación obligatoria antes de subir cambios
 - Ejecutar auditoría Playwright en **6 resoluciones**: `360×800`, `390×844`, `768×1024`, `1280×720`, `1920×1080` y **`2560×1440`**.
 - Requisitos de aprobación: `docOverflow <= 0`, header sticky `<= 68px`, `0` SVGs ilegibles (`scale < 0.55` sin scroll), `0` errores JS (`pageerror`).
+
+
+## 5. Sistema Visual Ejecutivo — Cristal Ahumado & Blueprint Táctico (`fenix.ninja`)
+- **Tokens exactos:** `--bg-elevated: rgba(16, 16, 18, 0.56)`, `--bg-card: rgba(22, 22, 26, 0.46)`, `--border: rgba(242, 242, 240, 0.11)`, `--border-accent: rgba(242, 92, 31, 0.48)`, `--text-muted: rgba(242, 242, 240, 0.68)`, `--glass-bevel: inset 0 1px 0 rgba(242, 242, 240, 0.08)`, `--glass-blur: blur(18px) saturate(118%)` (`blur(10px)` en `<= 960px`).
+- **Textura física:** `body::before` fijo (`z-index: -1`, `isolation: isolate` en `body`) con `src/whitenoise.png` (`220px`) + micro-rejilla `64px` (`rgba(242, 242, 240, 0.022)`, `mix-blend-mode: soft-light`, `pointer-events: none`).
+- **Tarjetas Blueprint Táctico:** corchetes `14×1px / 1×14px` via `background-image` (`#F25C1F` arriba-izquierda, neutro abajo-derecha), activando los 4 corchetes + barrido diagonal `rgba(242, 92, 31, 0.07)` en `:hover`. Subtarjetas internas más ligeras (`rgba(15, 15, 18, 0.36)`).
+- **Geometría y copy de botones:** `border-radius: 8px` en chips/badges/filtros (no `999px`); filtros de 1 palabra, botones de tarjeta de máx. 2–3 palabras sin emojis.
+- **Indicadores `#F25C1F`:** `@keyframes fenixPulse` en puntos de estado (respetando `prefers-reduced-motion: reduce`).
