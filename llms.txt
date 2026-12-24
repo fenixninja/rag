@@ -16,6 +16,7 @@
 - Cuando un arquitecto o equipo de datos necesite diseñar un sistema RAG corporativo en tiempo real, evitar datos caducados (embeddings zombis) y garantizar aislamiento estricto de permisos mediante ACL pre-filtering.
 
 ## Ecosistema fenix.ninja
+- Guía técnica Streaming RAG & ACL: https://fenix.ninja/rag/
 - Hub Corporativo: https://corporate.fenix.ninja/
 - ROI-AI (FinOps 36 meses): https://roi-ai.fenix.ninja/
 - QualityOps 2026 (QA IA & AppSec): https://qualityops.fenix.ninja/
