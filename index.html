@@ -339,6 +339,37 @@
           </ul>
         </div>
       </div>
+
+      <!-- Hueco Frontier Firm: Zero-Copy / Mirroring / Lakehouse Abierto -->
+      <div class="card" style="margin-top:16px;border-color:rgba(242,92,31,0.48)">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Zero-Copy &amp; Lakehouse Abierto (Sin copiar almacenes)</h2>
+            <p class="card-sub">Comparativa práctica frente a la tesis <em>OneLake</em>: elige cuándo usar acceso directo en formatos abiertos (<strong>Apache Iceberg, Delta Lake, Parquet</strong>) antes de duplicar datos con ETL o streaming.</p>
+          </div>
+          <div class="btn-group" id="zc-btns" role="group" aria-label="Comparar patrones de acceso a datos">
+            <button type="button" class="btn btn-sm" data-zc="etl">ETL</button>
+            <button type="button" class="btn btn-sm" data-zc="mirroring">Mirroring</button>
+            <button type="button" class="btn btn-sm active-blue" data-zc="zerocopy">Zero-Copy</button>
+            <button type="button" class="btn btn-sm" data-zc="cdc">CDC</button>
+          </div>
+        </div>
+        <div class="rag-audio-slot" data-audio-extra="zerocopy" style="margin-bottom:12px"></div>
+        <div class="table-wrap">
+          <table class="data-table" style="width:100%">
+            <thead>
+              <tr>
+                <th>Patrón</th>
+                <th>Duplicación</th>
+                <th>Latencia</th>
+                <th>Formatos abiertos</th>
+              </tr>
+            </thead>
+            <tbody id="zc-tbody"></tbody>
+          </table>
+        </div>
+        <div id="zc-detail" class="callout" style="margin-top:12px"></div>
+      </div>
     </section>
 
     <!-- =========================================================
@@ -415,6 +446,56 @@
         </div>
         <div id="svg-ref-arch" class="svg-wrap"></div>
         <div id="ref-note" class="callout" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Hueco Frontier Firm: Constructor de Capa Semántica (YAML / JSON-LD) -->
+      <div class="card" style="margin-top:16px;border-color:rgba(242,92,31,0.48)">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Constructor de Capa Semántica (YAML / JSON-LD)</h2>
+            <p class="card-sub">Equivalente abierto a <em>Fabric IQ</em>: define cada métrica canónica una sola vez para que BI, dashboards y agentes no se contradigan.</p>
+          </div>
+          <div class="btn-group" id="sem-fmt-btns" role="group" aria-label="Formato de contrato semántico">
+            <button type="button" class="btn btn-sm active-blue" data-sem-fmt="yaml">YAML</button>
+            <button type="button" class="btn btn-sm" data-sem-fmt="jsonld">JSON-LD</button>
+            <button type="button" id="sem-copy-btn" class="btn btn-sm">Copiar</button>
+          </div>
+        </div>
+        <div class="rag-audio-slot" data-audio-extra="semantica" style="margin-bottom:12px"></div>
+        <div class="grid-2">
+          <div>
+            <div class="field" style="margin-bottom:8px">
+              <label for="sem-preset">Métrica canónica base</label>
+              <select id="sem-preset" class="search-input" style="width:100%">
+                <option value="arr">ARR (Ingresos Recurrentes Anuales)</option>
+                <option value="churn">Churn Neto Mensual</option>
+                <option value="ticket">Ticket Resuelto (FCR)</option>
+                <option value="invoice">Factura Conciliada</option>
+                <option value="lead">Lead Cualificado (SQL)</option>
+                <option value="margin">Margen Neto por Tarea IA</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:8px">
+              <label for="sem-name">Nombre oficial</label>
+              <input id="sem-name" type="text" class="search-input" style="width:100%" />
+            </div>
+            <div class="field" style="margin-bottom:8px">
+              <label for="sem-owner">Propietario (Owner)</label>
+              <input id="sem-owner" type="text" class="search-input" style="width:100%" />
+            </div>
+            <div class="field" style="margin-bottom:8px">
+              <label for="sem-source">Fuente de verdad (tabla / catálogo)</label>
+              <input id="sem-source" type="text" class="search-input" style="width:100%" />
+            </div>
+            <div class="field">
+              <label for="sem-formula">Definición / fórmula ejecutable</label>
+              <input id="sem-formula" type="text" class="search-input" style="width:100%" />
+            </div>
+          </div>
+          <div>
+            <pre id="sem-output" class="mono" style="background:#0A0A0B;border:1px solid rgba(242,242,240,0.12);border-radius:10px;padding:12px;font-size:12px;line-height:1.5;color:#F2F2F0;overflow-x:auto;height:100%;margin:0;"></pre>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -721,9 +802,10 @@ WHERE amount &gt; 1000
   </footer>
 
   
-  <script src="js/audio-data.js?v=20261218b"></script>
+  <script src="js/audio-data.js?v=20261223a"></script>
   <script src="js/audio-player.js?v=20261218b"></script>
   <script src="js/app.js?v=20261218c"></script>
+  <script src="js/frontier-tools.js?v=20261223a"></script>
   <script>
     (() => {
       const btn = document.getElementById('mobile-menu-btn');

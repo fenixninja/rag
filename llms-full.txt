@@ -34,6 +34,11 @@
 - **Servidor MCP compañero:** `corporate-ai-mcp` (`npx -y github:fenixninja/corporate-ai-mcp`) — https://github.com/fenixninja/corporate-ai-mcp
 - **Autor:** Fénix Ríos Benítez (`https://fenix.ninja/` · `@fenixbinario` · Tarragona, España, UE)
 
+## Nuevas Capacidades Abiertas (Actualizado: 2026-12-23)
+- **Comparador Zero-Copy / Lakehouse abierto (`#tab-ingesta`):** matriz interactiva entre ETL clásico, Mirroring, Zero-Copy Shortcuts (`Apache Iceberg`, `Delta Lake`, `Parquet`) y CDC Streaming.
+- **Constructor de Capa Semántica (`#tab-retrieval`):** definición canónica de métricas (`ARR`, `Churn`, `Ticket resuelto`, `Factura conciliada`, `Lead cualificado`, `Margen neto`) con exportación en tiempo real a `YAML` y `JSON-LD`.
+- **2 nuevas cápsulas de audio:** `rag-zerocopy.mp3` y `rag-semantica.mp3` (`eleven_v4` + timestamps `.json`).
+
 ## Ecosistema Completo (`*.fenix.ninja`)
 - Hub Personal & CV: https://fenix.ninja/
 - Hub Corporativo: https://corporate.fenix.ninja/

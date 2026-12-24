@@ -51,5 +51,21 @@ window.RAG_AUDIO_DATA = {
       script:
         '[warmly] Para rematar con buen sabor de boca, llévate catorce plantillas listas para copiar, treinta y dos conceptos explicados en cristiano, un diagnóstico rápido y un plan práctico de noventa días sin vueltas.'
     }
+  },
+  extras: {
+    zerocopy: {
+      id: 'rag-zerocopy',
+      title: 'Zero-Copy vs. Mirroring vs. ETL vs. CDC',
+      src: 'audio/rag-zerocopy.mp3?v=1',
+      script:
+        '[playful] Copiar la misma tabla cinco veces por toda la empresa es el deporte favorito para disparar la factura. [confident] Con este comparador eliges en diez segundos: si el dato puede leerse en su sitio con formatos abiertos, vas sin copia; si no quieres cargar producción, haces espejo; y solo montas eventos en vivo cuando el borrado o el precio al segundo lo exigen. [softly] Menos tuberías rotas y más sueño tranquilo.'
+    },
+    semantica: {
+      id: 'rag-semantica',
+      title: 'Capa semántica: un diccionario único de métricas',
+      src: 'audio/rag-semantica.mp3?v=1',
+      script:
+        '[curious] ¿Te ha pasado que ventas, finanzas y tu asistente dan tres números distintos para la misma pregunta? [playful] Clásico de viernes por la tarde. [confident] Este constructor define cada métrica una sola vez con su dueño, su fórmula y su fuente de verdad, y la exporta lista para humanos, paneles y agentes. [softly] Una sola definición, cero peleas de cifras.'
+    }
   }
 };

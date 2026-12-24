@@ -1,0 +1,291 @@
+{
+  "text": "¿Te ha pasado que ventas, finanzas y tu asistente dan tres números distintos para la misma pregunta? Clásico de viernes por la tarde. Este constructor define cada métrica una sola vez con su dueño, su fórmula y su fuente de verdad, y la exporta lista para humanos, paneles y agentes. Una sola definición, cero peleas de cifras.",
+  "duration": 21.44,
+  "words": [
+    {
+      "word": "¿Te",
+      "start": 0.057,
+      "end": 0.08
+    },
+    {
+      "word": "ha",
+      "start": 0.12,
+      "end": 0.16
+    },
+    {
+      "word": "pasado",
+      "start": 0.28,
+      "end": 0.56
+    },
+    {
+      "word": "que",
+      "start": 0.64,
+      "end": 0.8
+    },
+    {
+      "word": "ventas,",
+      "start": 1.08,
+      "end": 1.44
+    },
+    {
+      "word": "finanzas",
+      "start": 1.52,
+      "end": 2.24
+    },
+    {
+      "word": "y",
+      "start": 2.28,
+      "end": 2.32
+    },
+    {
+      "word": "tu",
+      "start": 2.4,
+      "end": 2.48
+    },
+    {
+      "word": "asistente",
+      "start": 2.56,
+      "end": 3.12
+    },
+    {
+      "word": "dan",
+      "start": 3.36,
+      "end": 3.6
+    },
+    {
+      "word": "tres",
+      "start": 3.68,
+      "end": 3.92
+    },
+    {
+      "word": "números",
+      "start": 4.0,
+      "end": 4.32
+    },
+    {
+      "word": "distintos",
+      "start": 4.44,
+      "end": 4.88
+    },
+    {
+      "word": "para",
+      "start": 4.96,
+      "end": 5.12
+    },
+    {
+      "word": "la",
+      "start": 5.2,
+      "end": 5.28
+    },
+    {
+      "word": "misma",
+      "start": 5.36,
+      "end": 5.52
+    },
+    {
+      "word": "pregunta?",
+      "start": 5.6,
+      "end": 6.28
+    },
+    {
+      "word": "Clásico",
+      "start": 6.64,
+      "end": 7.12
+    },
+    {
+      "word": "de",
+      "start": 7.2,
+      "end": 7.24
+    },
+    {
+      "word": "viernes",
+      "start": 7.28,
+      "end": 7.6
+    },
+    {
+      "word": "por",
+      "start": 7.68,
+      "end": 7.76
+    },
+    {
+      "word": "la",
+      "start": 7.8,
+      "end": 7.84
+    },
+    {
+      "word": "tarde.",
+      "start": 7.92,
+      "end": 8.52
+    },
+    {
+      "word": "Este",
+      "start": 9.0,
+      "end": 9.04
+    },
+    {
+      "word": "constructor",
+      "start": 9.36,
+      "end": 9.68
+    },
+    {
+      "word": "define",
+      "start": 9.76,
+      "end": 10.16
+    },
+    {
+      "word": "cada",
+      "start": 10.24,
+      "end": 10.48
+    },
+    {
+      "word": "métrica",
+      "start": 10.52,
+      "end": 10.96
+    },
+    {
+      "word": "una",
+      "start": 11.12,
+      "end": 11.28
+    },
+    {
+      "word": "sola",
+      "start": 11.36,
+      "end": 11.52
+    },
+    {
+      "word": "vez",
+      "start": 11.6,
+      "end": 11.76
+    },
+    {
+      "word": "con",
+      "start": 11.84,
+      "end": 11.92
+    },
+    {
+      "word": "su",
+      "start": 12.0,
+      "end": 12.08
+    },
+    {
+      "word": "dueño,",
+      "start": 12.2,
+      "end": 12.64
+    },
+    {
+      "word": "su",
+      "start": 12.68,
+      "end": 12.72
+    },
+    {
+      "word": "fórmula",
+      "start": 12.88,
+      "end": 13.36
+    },
+    {
+      "word": "y",
+      "start": 13.4,
+      "end": 13.44
+    },
+    {
+      "word": "su",
+      "start": 13.52,
+      "end": 13.6
+    },
+    {
+      "word": "fuente",
+      "start": 13.68,
+      "end": 14.0
+    },
+    {
+      "word": "de",
+      "start": 14.04,
+      "end": 14.08
+    },
+    {
+      "word": "verdad,",
+      "start": 14.16,
+      "end": 14.8
+    },
+    {
+      "word": "y",
+      "start": 14.84,
+      "end": 14.88
+    },
+    {
+      "word": "la",
+      "start": 14.92,
+      "end": 14.96
+    },
+    {
+      "word": "exporta",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "lista",
+      "start": 15.52,
+      "end": 15.84
+    },
+    {
+      "word": "para",
+      "start": 15.92,
+      "end": 16.08
+    },
+    {
+      "word": "humanos,",
+      "start": 16.28,
+      "end": 16.72
+    },
+    {
+      "word": "paneles",
+      "start": 16.84,
+      "end": 17.2
+    },
+    {
+      "word": "y",
+      "start": 17.28,
+      "end": 17.413
+    },
+    {
+      "word": "agentes.",
+      "start": 17.547,
+      "end": 18.32
+    },
+    {
+      "word": "Una",
+      "start": 18.4,
+      "end": 18.56
+    },
+    {
+      "word": "sola",
+      "start": 18.64,
+      "end": 18.8
+    },
+    {
+      "word": "definición,",
+      "start": 18.88,
+      "end": 19.92
+    },
+    {
+      "word": "cero",
+      "start": 20.0,
+      "end": 20.16
+    },
+    {
+      "word": "peleas",
+      "start": 20.24,
+      "end": 20.56
+    },
+    {
+      "word": "de",
+      "start": 20.64,
+      "end": 20.72
+    },
+    {
+      "word": "cifras.",
+      "start": 20.76,
+      "end": 21.44
+    }
+  ]
+}
